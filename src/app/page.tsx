@@ -172,42 +172,9 @@ const SHEETS: Record<string, SheetData> = {
       'Built a local-first 4-surface ecosystem: a native Swift 6 menu-bar word ticker and fullscreen game-aware click-through HUD daemon (NSWorkspace + CGWindowListCopyWindowInfo + launchd KeepAlive + WKWebView), a Python 3.13 FastAPI + SQLite local brain on :8765, a zero-skip PDF textbook ingestor covering A1.1–B1.2 with PyMuPDF + macOS Vision de-DE OCR and Anna TTS, a Manifest V3 YouTube Shadow-DOM trilingual DE/EN/VI subtitle dock with [der/die/das] grammar tagging, and a React 19 study/exam studio. Verified by 56 test files across pytest, swift test, and vitest.',
     verified: 'VERIFIED: 4 SURFACES · FASTAPI :8765 · 56 TEST FILES',
   },
-  'mlx-lora-reranker': {
-    id: 'mlx-lora-reranker',
-    sheetCode: 'PROJECT 5 // APPLIED ML SYSTEMS & GUARDRAILS',
-    title: 'Offline Academic MLX LoRA & NLI Reranker',
-    headline: '4-Bit MLX LoRA with Deterministic Citation Locks & NLI Guardrails',
-    subtitle: 'Python · Apple MLX (4-bit LoRA & RFT) · Mistral-Nemo-4bit · PyTorch MPS · DeBERTa-v3 NLI',
-    primaryMetric: {
-      value: '100% LOCKED',
-      label: 'DETERMINISTIC MULTISET FIDELITY',
-      desc: 'KeywordLocker __LOCK_k__ bijection preserves citations, signed metrics, and technical standards.',
-    },
-    secondaryMetric: {
-      value: '91 TESTS',
-      label: 'OFFLINE UNIT TESTS',
-      desc: 'Deterministic offline tests cover multiset locking, temperature retry cascade, and NLI guardrails.',
-    },
-    route: '/projects/mlx-lora-reranker',
-    githubUrl: 'https://github.com/sonthien22501/academic-mlx-lora-reranker',
-    githubLabel: 'GitHub Repo ↗',
-    badge: 'Applied ML · MLX',
-    stack: ['Python', 'Apple MLX (4-bit LoRA & RFT)', 'Mistral-Nemo-4bit', 'PyTorch MPS', 'DeBERTa-v3 NLI', 'Sentence-Transformers'],
-    concurrencySpecs: {
-      protocol: 'Offline Batch Pipeline · MLX → PyTorch MPS',
-      lockModel: 'KeywordLocker __LOCK_k__ Multiset Bijection',
-      isolation: '2-Stage Memory Unload · mx.clear_cache()',
-      latency: '91 offline unit tests',
-    },
-    summary:
-      'LLM rewriting corrupts citations, signed metrics like +20.2%, and technical standards while co-loading generators and neural evaluators exceeds unified Apple-Silicon RAM.',
-    solution:
-      'Built an end-to-end offline LLM fine-tuning and verification pipeline: 4-bit masked-prompt MLX LoRA (rank=16, iters=1200) plus Round-2 Rejection-Sampled Fine-Tuning (RFT), deterministic multiset placeholder locking (KeywordLocker __LOCK_k__) preserving 100% of citations, metrics, and standards across a 2-tier adaptive temperature retry cascade (0.30 → 0.18), and memory-safe two-stage execution — Stage 1 MLX batch generation followed by mx.clear_cache() unload, then Stage 2 PyTorch MPS DeBERTa-v3 NLI entailment/contradiction and MPNet semantic guardrails. Verified by 91 unit tests.',
-    verified: 'VERIFIED: 100% LOCKED TOKENS · 2-STAGE UNLOAD · 91 TESTS',
-  },
   'usagi-buddy': {
     id: 'usagi-buddy',
-    sheetCode: 'PROJECT 6 // MULTI-WINDOW IPC & CANVAS PHYSICS',
+    sheetCode: 'PROJECT 5 // MULTI-WINDOW IPC & CANVAS PHYSICS',
     title: 'Usagi Buddy',
     headline: 'Multi-Window Transparent Desktop Companion & 60 FPS Physics Engine',
     subtitle: 'Electron 33 · TypeScript 5 · HTML5 Canvas 2D · Node.js · 17 Vitest Suites',
@@ -278,8 +245,7 @@ const STAGE_TABS = [
   { key: 'ticket-booking', num: '2.', label: 'TICKET BOOKING (GO SAGA)' },
   { key: 'researcher-cockpit', num: '3.', label: 'JABREF PR #14963 (MERGED)' },
   { key: 'deutsch-companion', num: '4.', label: 'DEUTSCH COMPANION (SWIFT/PY)' },
-  { key: 'mlx-lora-reranker', num: '5.', label: 'MLX LORA & NLI (AI/ML)' },
-  { key: 'usagi-buddy', num: '6.', label: 'USAGI BUDDY (ELECTRON)' },
+  { key: 'usagi-buddy', num: '5.', label: 'USAGI BUDDY (ELECTRON)' },
 ] as const;
 
 const STAGE_SHEETS = Object.values(SHEETS).filter((sheet) => sheet.id !== 'slicer4j-research');
@@ -390,28 +356,6 @@ const FEATURED_SYSTEMS: FeaturedSystem[] = [
     ],
   },
   {
-    key: 'mlx-lora-reranker',
-    title: 'Offline Academic MLX LoRA & NLI Reranker',
-    kicker: 'APPLIED ML SYSTEMS · 4-BIT MLX LORA · DEBERTA-V3 NLI GUARDRAILS',
-    summary: (
-      <>
-        End-to-end offline LLM fine-tuning and verification pipeline: 4-bit masked-prompt MLX LoRA (<code className="font-mono font-bold text-[var(--ink)] bg-[var(--paper)] px-1.5 py-0.5 border border-[var(--rule-strong)]">rank=16, iters=1200</code>) plus Round-2 Rejection-Sampled Fine-Tuning (RFT), deterministic multiset placeholder locking (<strong className="text-[var(--ink)]">KeywordLocker __LOCK_k__</strong>) preserving 100% of citations, metrics, and standards, and memory-safe execution: Stage 1 MLX batch generation → <code className="font-mono font-bold text-[var(--ink)] bg-[var(--paper)] px-1.5 py-0.5 border border-[var(--rule-strong)]">mx.clear_cache()</code> → Stage 2 PyTorch MPS DeBERTa-v3 NLI entailment/contradiction and MPNet semantic guardrails.
-      </>
-    ),
-    proof: {
-      badge: '91 OFFLINE UNIT TESTS · 2-TIER TEMPERATURE RETRY',
-      text: 'Deterministic locking preserves every citation and signed metric across a 0.30 → 0.18 adaptive temperature cascade, validated by 91 offline unit tests.',
-      tone: 'cobalt',
-    },
-    specs: [
-      { label: 'Fine-Tuning:', value: 'Apple MLX 4-bit LoRA + RFT' },
-      { label: 'Generator:', value: 'Mistral-Nemo-4bit' },
-      { label: 'Locking:', value: 'KeywordLocker __LOCK_k__ multiset' },
-      { label: 'Evaluators:', value: 'DeBERTa-v3 NLI + MPNet cosine' },
-      { label: 'Verification:', value: '91 offline unit tests', valueClass: 'text-emerald-700' },
-    ],
-  },
-  {
     key: 'usagi-buddy',
     title: 'Usagi Buddy — Multi-Window Desktop Companion',
     kicker: 'DESKTOP SYSTEMS · ELECTRON 33 · TYPESCRIPT 5 · HTML5 CANVAS 2D',
@@ -515,7 +459,7 @@ export default function Home() {
                     <span className="text-[var(--cobalt)] font-mono font-bold text-xs">1.</span>
                     <span className="font-semibold text-[var(--ink)]">Projects &amp; Systems</span>
                   </span>
-                  <span className="font-mono text-xs tabular-nums text-[var(--ink-muted)] group-hover:text-[var(--ink)]">06</span>
+                  <span className="font-mono text-xs tabular-nums text-[var(--ink-muted)] group-hover:text-[var(--ink)]">05</span>
                 </a>
                 <a
                   href="#experience"
@@ -967,51 +911,6 @@ export default function Home() {
                       <div className="font-sans text-xs text-[var(--ink-muted)] flex items-center gap-2">
                         <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
                         <span>Verified by 56 automated test files across native Swift, Python FastAPI, and web surfaces.</span>
-                      </div>
-                    </div>
-
-                    {/* MLX LORA RERANKER PANEL */}
-                    <div className={`${stageClass('mlx-lora-reranker')} space-y-4`}>
-                      <div className="p-4 bg-[var(--paper)] border border-[var(--rule-strong)] space-y-3 font-sans">
-                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule)] pb-2 font-mono text-xs">
-                          <span className="font-bold text-[var(--cobalt)]">LOCK → 4-BIT MLX LORA → CLEAR CACHE → DEBERTA-V3 NLI</span>
-                          <span className="text-emerald-700 bg-emerald-50 px-2 py-0.5 border border-emerald-300 font-bold whitespace-nowrap shrink-0">
-                            91 OFFLINE TESTS
-                          </span>
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-                          <div className="p-3 bg-white border border-[var(--cobalt)] space-y-1">
-                            <div className="font-mono font-bold text-[var(--cobalt)]">[1] KeywordLocker</div>
-                            <div className="text-[var(--ink-muted)] leading-relaxed">
-                              __LOCK_k__ multiset bijection preserves citations and metrics; retry temp 0.30 → 0.18.
-                            </div>
-                          </div>
-                          <div className="p-3 bg-white border border-[var(--ink)] space-y-1">
-                            <div className="font-mono font-bold text-[var(--ink)]">[2] 4-Bit MLX LoRA</div>
-                            <div className="text-[var(--ink-muted)] leading-relaxed">
-                              Mistral-Nemo-4bit masked-prompt LoRA, rank=16, iters=1200, plus Round-2 RFT.
-                            </div>
-                          </div>
-                          <div className="p-3 bg-white border border-[var(--ink)] space-y-1">
-                            <div className="font-mono font-bold text-[var(--ink)]">[3] mx.clear_cache()</div>
-                            <div className="text-[var(--ink-muted)] leading-relaxed">
-                              Explicit cache eviction unloads the generator before evaluators load on MPS.
-                            </div>
-                          </div>
-                          <div className="p-3 bg-white border border-[var(--ink)] space-y-1">
-                            <div className="font-mono font-bold text-[var(--ink)]">[4] PyTorch MPS Guardrails</div>
-                            <div className="text-[var(--ink-muted)] leading-relaxed">
-                              DeBERTa-v3 NLI entailment/contradiction and MPNet semantic cosine reranking.
-                            </div>
-                          </div>
-                        </div>
-                        <div className="font-mono text-xs text-[var(--ink-muted)] border-t border-[var(--rule)] pt-2">
-                          100% CITATIONS / METRICS / STANDARDS RESTORED · 2-STAGE MEMORY-SAFE EXECUTION
-                        </div>
-                      </div>
-                      <div className="font-sans text-xs text-[var(--ink-muted)] flex items-center gap-2">
-                        <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
-                        <span>Verified by 91 offline unit tests covering multiset locking, retry cascade, and guardrails.</span>
                       </div>
                     </div>
 

@@ -24,13 +24,13 @@ const firaCode = Fira_Code({
 });
 
 export const metadata: Metadata = {
-  title: "Son Thien Nguyen | Java 21 Spring Boot, Go Microservices & Applied ML Engineer",
+  title: "Son Thien Nguyen | Java 21 Spring Boot, Go Microservices & Systems Engineer",
   description:
-    "Java 21 Spring Boot, Go Microservices, Distributed Systems & Applied ML — Son Thien Nguyen (Hildesheim, Germany). 6 standout systems, merged JabRef PR #14963, and downloadable CV.",
+    "Java 21 Spring Boot, Go Microservices, Distributed Systems & Native Engineering — Son Thien Nguyen (Hildesheim, Germany). 5 standout systems, merged JabRef PR #14963, and downloadable CV.",
   openGraph: {
-    title: "Son Thien Nguyen | Java 21 Spring Boot, Go Microservices & Applied ML Engineer",
+    title: "Son Thien Nguyen | Java 21 Spring Boot, Go Microservices & Systems Engineer",
     description:
-      "Java 21 Spring Boot, Go Microservices, Distributed Systems & Applied ML — Son Thien Nguyen (Hildesheim, Germany).",
+      "Java 21 Spring Boot, Go Microservices, Distributed Systems & Native Engineering — Son Thien Nguyen (Hildesheim, Germany).",
     type: "website",
   },
 };
