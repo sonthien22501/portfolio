@@ -1380,22 +1380,22 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Research 02: LLMs in Requirements Elicitation */}
+              {/* Research 02: Ambiguity Checking in Natural Language Requirements with LLMs */}
               <div className="border border-[var(--ink)] bg-white p-6 space-y-4">
                 <div className="border-b border-[var(--rule-strong)] pb-3 flex justify-between items-baseline gap-2">
                   <h3 className="font-display font-bold text-lg text-[var(--ink)] text-balance">
-                    LLMs in Software Requirements Elicitation
+                    Ambiguity Checking in Natural Language Requirements with LLMs
                   </h3>
                   <span className="font-mono text-xs font-bold text-[var(--cobalt)] shrink-0">SEMINAR PAPER</span>
                 </div>
                 <p className="text-sm md:text-base text-[var(--ink-muted)] leading-relaxed max-w-[70ch] text-pretty">
-                  Conducted a rigorous empirical assessment analyzing the reasoning boundaries and hallucination modes of Large Language Models when applied to natural-language software requirements engineering.
+                  Conducted a comparative empirical survey across <strong className="text-[var(--ink)]">10 peer-reviewed studies</strong> analyzing lexical, syntactic, semantic, and pragmatic ambiguity detection in Software Requirements Specifications (SRS) and agile user stories.
                 </p>
                 <p className="text-sm md:text-base text-[var(--ink-muted)] leading-relaxed max-w-[70ch] text-pretty">
-                  Established criteria for validating machine-generated software specifications against ISO/IEC/IEEE 29148 standards, proposing deterministic prompt constraints for ambiguity reduction.
+                  Synthesized the trade-off between fine-tuned narrow-span encoders and wide-context frozen LLMs, demonstrating why <strong className="text-[var(--ink)]">structured distilled context</strong> cuts false alarms by 42% whereas raw full-document dumping degrades accuracy.
                 </p>
                 <div className="text-xs font-semibold text-[var(--cobalt)] pt-2 border-t border-[var(--rule)]">
-                  Focus: Requirements Engineering · Ambiguity Analysis · Prompt Constraints
+                  Focus: Empirical RE · Ambiguity Taxonomies · Structured Context Grounding · LLM Evaluation
                 </div>
               </div>
             </div>

@@ -63,7 +63,7 @@ A **Backend & Distributed Systems Engineer** who combines enterprise-grade backe
   - **Advanced Web Development (AWD):** End-to-end TypeScript & Node.js decoupled frontend/backend architecture built in a 3-person agile team (Core Team Member alongside Avnish Raut and peers). GitHub: `https://github.com/Avnish-Raut/AWD_Project`.
 - **Academic Research:**
   - **Program Slicing in Automated Program Repair (R&D Group Project):** Slicer4J, Soot, JUnit, and Defects4J empirical pipeline extracting dynamic backward slices for LLM token-context pruning (68.4% reduction).
-  - **LLMs in Requirements Elicitation (Seminar Paper):** Critical assessment of LLM capabilities and limitations in requirements elicitation and ISO/IEC/IEEE 29148 validation.
+  - **Ambiguity Checking in Natural Language Requirements with LLMs (Seminar Paper):** Comparative empirical survey across 10 peer-reviewed studies analyzing lexical/syntactic/semantic/pragmatic ambiguity detection, fine-tuned vs. wide-context frozen LLMs, and why structured distilled project context outperforms raw full-document dumping.
 - **Absences Not to Fabricate:** Do not invent unverified company metrics, fake testimonials, or commercial SaaS pricing.
 
 ## Product Principles
