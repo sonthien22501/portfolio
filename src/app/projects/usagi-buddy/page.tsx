@@ -267,7 +267,7 @@ export default function UsagiBuddyCaseStudy() {
                 <span>Zero-Latency Per-Pixel Alpha Hit-Testing (Ghost Mode Controller)</span>
               </h3>
               <p className="text-sm md:text-base text-[var(--ink-muted)] leading-relaxed">
-                Rather than locking mouse events globally, the Overlay window operates a high-frequency coordinate listener. When the cursor hovers over transparent Canvas pixels (alpha channel = 0), the controller signals the main process to execute <code className="font-mono font-bold text-[var(--ink)] bg-[var(--paper)] px-1.5 py-0.5 border border-[var(--rule-strong)]">setIgnoreMouseEvents(true, &#123; forward: true &#125;)</code>, letting operating system clicks pass cleanly through to whatever IDE or browser is beneath. The instant the cursor enters the opaque sprite boundary (alpha &gt; 20), mouse events re-engage with zero frame latency for dragging, petting, and interactive physics interactions.
+                Rather than locking mouse events globally, the Overlay window operates a high-frequency coordinate listener. When the cursor hovers over transparent Canvas pixels (alpha channel = 0), the controller signals the main process to execute <strong className="font-mono font-semibold text-[var(--cobalt)]">setIgnoreMouseEvents(true, &#123; forward: true &#125;)</strong>, letting operating system clicks pass cleanly through to whatever IDE or browser is beneath. The instant the cursor enters the opaque sprite boundary (alpha &gt; 20), mouse events re-engage with zero frame latency for dragging, petting, and interactive physics interactions.
               </p>
             </div>
           </section>
@@ -282,7 +282,7 @@ export default function UsagiBuddyCaseStudy() {
             </div>
 
             <p className="text-sm md:text-base text-[var(--ink-muted)] leading-relaxed">
-              The companion character is driven by a bespoke 2D physics simulation implemented in <code className="font-mono font-bold text-[var(--ink)] bg-[var(--paper)] px-1.5 py-0.5 border border-[var(--rule-strong)]">physicsEngine.ts</code>:
+              The companion character is driven by a bespoke 2D physics simulation implemented in <strong className="font-mono font-semibold text-[var(--cobalt)]">physicsEngine.ts</strong>:
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
