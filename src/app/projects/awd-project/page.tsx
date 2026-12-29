@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Code2, Users, CheckCircle2, ShieldCheck, GitBranch } from 'lucide-react';
+import { ArrowLeft, Code2, Users } from 'lucide-react';
 
 export default function AWDProjectCaseStudy() {
   return (
@@ -17,7 +17,7 @@ export default function AWDProjectCaseStudy() {
             <span>← Back to Portfolio</span>
           </Link>
           <span className="font-mono text-xs text-[var(--cobalt)] font-semibold hidden sm:inline">
-            PROJECT 4 // DECOUPLED FULL-STACK ARCHITECTURE
+            TEAM PROJECT // FULL-STACK ARCHITECTURE
           </span>
         </div>
 
