@@ -65,13 +65,13 @@ const SHEETS: Record<string, SheetData> = {
       protocol: 'REST / OpenAPI 3.0 Parallel Requests',
       lockModel: 'Circuit Breaker + Caffeine Cache',
       isolation: 'Per-Service Fallback (status: PARTIAL)',
-      latency: '23 test files · 31 Vitest frontend tests',
+      latency: '34 test & spec files · 31 Vitest tests',
     },
     summary:
       'Planning a trip across Europe combines live train schedules, weather forecasts, public holidays, and local landmarks. Calling external APIs one by one is slow, and if one third-party provider goes down, the whole trip search fails.',
     solution:
       'Built 4 Spring Boot 3.4 (Java 21) services inside Docker Compose: an API gateway that fetches data in parallel, a mobility service for European rail and Deutschland-Ticket routes with Caffeine caching, a context service for weather, holidays, and landmarks, and an itinerary service backed by PostgreSQL 16 and Flyway. If an external API times out, the app degrades cleanly and still shows a partial trip plan instead of crashing.',
-    verified: 'VERIFIED: 4 SERVICES · PARTIAL FALLBACKS · 31 VITEST · 23 TEST FILES',
+    verified: 'VERIFIED: 4 SERVICES · PARTIAL FALLBACKS · 31 VITEST · 34 TEST/SPEC FILES',
   },
   'ticket-booking': {
     id: 'ticket-booking',
@@ -151,9 +151,9 @@ const SHEETS: Record<string, SheetData> = {
       desc: 'macOS Swift menu-bar app, Python FastAPI + SQLite backend, YouTube subtitle extension, and React web app.',
     },
     secondaryMetric: {
-      value: '56 FILES',
+      value: '39 FILES',
       label: 'AUTOMATED TESTS',
-      desc: '56 test files across Python (pytest), Swift (swift test), and TypeScript (vitest).',
+      desc: '39 test files across Python (pytest), Swift (swift test), and TypeScript (vitest).',
     },
     route: '/projects/deutsch-companion',
     githubUrl: 'https://github.com/sonthien22501/German-Learning',
@@ -164,29 +164,29 @@ const SHEETS: Record<string, SheetData> = {
       protocol: 'Local HTTP API · FastAPI :8765',
       lockModel: 'SQLite Local Study Database',
       isolation: '100% Offline-Capable Local Storage',
-      latency: '56 test files across pytest · swift test · vitest',
+      latency: '39 test files across pytest · swift test · vitest',
     },
     summary:
       'Learning German alongside university and coding splits study time across PDF textbooks, YouTube videos, and flashcard apps. Switching tools breaks focus and makes it hard to build a daily habit.',
     solution:
       'Built an offline-first German study suite linking 4 apps: a native macOS Swift 6 menu-bar ticker and fullscreen-aware overlay, a Python FastAPI + SQLite backend on port 8765, a PDF textbook importer using PyMuPDF and macOS Vision OCR to turn A1–B1 textbook pages into flashcards, a browser extension showing German/English/Vietnamese YouTube subtitles side-by-side, and a React 19 practice web app.',
-    verified: 'VERIFIED: 4 CONNECTED APPS · FASTAPI :8765 · 56 TEST FILES',
+    verified: 'VERIFIED: 4 CONNECTED APPS · FASTAPI :8765 · 39 TEST FILES',
   },
   'usagi-buddy': {
     id: 'usagi-buddy',
     sheetCode: 'PROJECT 5 // DESKTOP APP & CANVAS',
-    title: 'Usagi Buddy — Desktop Companion App',
+    title: 'Usagi Buddy — Desktop Companion App (v0.6.3)',
     headline: 'Cross-Platform Electron Companion with 60 FPS Canvas & Click-Through',
-    subtitle: 'Electron 33 · TypeScript 5 · HTML5 Canvas 2D · Node.js · 17 Vitest Suites',
+    subtitle: 'Electron 33 · TypeScript 5 · HTML5 Canvas 2D · v0.6.3 Release · 22 Vitest Suites',
     primaryMetric: {
       value: '60 FPS',
       label: 'SMOOTH ANIMATION',
       desc: 'Smooth 60 FPS canvas movement with cursor tracking across multi-monitor setups.',
     },
     secondaryMetric: {
-      value: '17 SUITES',
+      value: '22 SUITES',
       label: 'UNIT TEST SUITES',
-      desc: '17 Vitest test suites verifying animations, saved notes, 8-language support, and click-through.',
+      desc: '22 Vitest test suites verifying animations, saved notes, 8-language support, and click-through.',
     },
     route: '/projects/usagi-buddy',
     githubUrl: 'https://github.com/sonthien22501/usagi-buddy',
@@ -202,8 +202,8 @@ const SHEETS: Record<string, SheetData> = {
     summary:
       'Transparent desktop overlays often block mouse clicks meant for your editor or browser, and keeping sticky notes, timers, and settings in sync across multiple windows easily causes stale state.',
     solution:
-      'Built a packaged macOS and Windows desktop app in Electron and TypeScript with per-pixel transparent click-through so empty screen space never blocks your work, a 60 FPS HTML5 Canvas animation loop, 4 synchronized windows, and a natural-language recurring task parser in 8 languages — verified by 17 Vitest test suites.',
-    verified: 'VERIFIED: 60 FPS CANVAS · 17 VITEST SUITES · MACOS & WINDOWS',
+      'Built a packaged macOS and Windows desktop app (v0.6.3) in Electron and TypeScript with per-pixel transparent click-through so empty screen space never blocks your work, a 60 FPS HTML5 Canvas animation loop, 4 synchronized windows, and a natural-language recurring task parser in 8 languages — verified by 22 Vitest test suites.',
+    verified: 'VERIFIED: V0.6.3 · 60 FPS CANVAS · 22 VITEST SUITES · MACOS & WINDOWS',
   },
   'slicer4j-research': {
     id: 'slicer4j-research',
@@ -283,7 +283,7 @@ const FEATURED_SYSTEMS: FeaturedSystem[] = [
       { label: 'Services:', value: '4 Spring Boot Modules' },
       { label: 'Data Layer:', value: 'PostgreSQL 16 · Flyway · Caffeine' },
       { label: 'Frontend:', value: 'React 19 · TypeScript · Leaflet' },
-      { label: 'Tests:', value: '23 test files · 31 Vitest tests', valueClass: 'text-emerald-700' },
+      { label: 'Tests:', value: '34 test/spec files · 31 Vitest', valueClass: 'text-emerald-700' },
     ],
   },
   {
@@ -343,7 +343,7 @@ const FEATURED_SYSTEMS: FeaturedSystem[] = [
       </>
     ),
     proof: {
-      badge: '56 AUTOMATED TEST FILES',
+      badge: '39 AUTOMATED TEST FILES',
       text: 'Tested across all three languages (pytest, swift test, and vitest), with all vocabulary and textbook data stored locally in SQLite.',
       tone: 'cobalt',
     },
@@ -352,30 +352,30 @@ const FEATURED_SYSTEMS: FeaturedSystem[] = [
       { label: 'Backend API:', value: 'Python 3.13 FastAPI + SQLite :8765' },
       { label: 'Textbook OCR:', value: 'PyMuPDF + macOS Vision + TTS' },
       { label: 'Web & Browser:', value: 'YouTube Extension + React 19 App' },
-      { label: 'Tests:', value: '56 test files across 3 runtimes', valueClass: 'text-emerald-700' },
+      { label: 'Tests:', value: '39 test files across 3 runtimes', valueClass: 'text-emerald-700' },
     ],
   },
   {
     key: 'usagi-buddy',
-    title: 'Usagi Buddy — Desktop Companion App',
+    title: 'Usagi Buddy — Desktop Companion App (v0.6.3)',
     kicker: 'ELECTRON 33 · TYPESCRIPT 5 · HTML5 CANVAS 2D · MACOS & WINDOWS',
     summary: (
       <>
-        Built and packaged a cross-platform desktop companion with smooth 60 FPS HTML5 Canvas animations and per-pixel transparent click-through via{' '}
+        Built and packaged a cross-platform desktop companion (<strong className="text-[var(--ink)]">v0.6.3</strong>) with smooth 60 FPS HTML5 Canvas animations and per-pixel transparent click-through via{' '}
         <code className="font-mono font-bold text-[var(--ink)] bg-[var(--paper)] px-1.5 py-0.5 border border-[var(--rule-strong)]">setIgnoreMouseEvents(true, &#123; forward: true &#125;)</code>, so empty overlay space never blocks clicks in your browser or IDE. Keeps 4 windows (overlay, dashboard, sticky notes, tray menu) in sync with a recurring task parser in 8 languages.
       </>
     ),
     proof: {
-      badge: '17 VITEST SUITES PASSED',
-      text: 'Automated tests cover canvas animations, transparent click-through, persistent notes, and 8-language support.',
+      badge: 'V0.6.3 SHIPPED · 22 VITEST SUITES',
+      text: 'Published macOS and Windows installers with 22 automated Vitest suites covering canvas animations, transparent click-through, persistent notes, and 8-language support.',
       tone: 'emerald',
     },
     specs: [
       { label: 'Framework:', value: 'Electron 33 / TypeScript 5' },
       { label: 'Graphics:', value: 'HTML5 Canvas 2D (60 FPS)' },
       { label: 'Click-Through:', value: 'Per-Pixel Alpha Hit-Testing' },
-      { label: 'Windows:', value: '4 Synced Windows via IPC' },
-      { label: 'Tests:', value: '17 Vitest test suites', valueClass: 'text-emerald-700' },
+      { label: 'Release:', value: 'v0.6.3 (macOS & Windows)' },
+      { label: 'Tests:', value: '22 Vitest test suites', valueClass: 'text-emerald-700' },
     ],
   },
 ];
@@ -875,7 +875,7 @@ export default function Home() {
                         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule)] pb-2 font-mono text-xs">
                           <span className="font-bold text-[var(--cobalt)]">4-SURFACE LOCAL-FIRST TOPOLOGY // FASTAPI :8765</span>
                           <span className="text-emerald-700 bg-emerald-50 px-2 py-0.5 border border-emerald-300 font-bold whitespace-nowrap shrink-0">
-                            56 TEST FILES
+                            39 TEST FILES
                           </span>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
@@ -910,7 +910,7 @@ export default function Home() {
                       </div>
                       <div className="font-sans text-xs text-[var(--ink-muted)] flex items-center gap-2">
                         <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
-                        <span>Verified by 56 automated test files across native Swift, Python FastAPI, and web surfaces.</span>
+                        <span>Verified by 39 automated test files across native Swift, Python FastAPI, and web surfaces.</span>
                       </div>
                     </div>
 
@@ -1220,44 +1220,6 @@ export default function Home() {
                   </article>
                 );
               })}
-
-              {/* ADDITIONAL TEAM PROJECT */}
-              <div className="border-2 border-[var(--ink)] bg-[var(--paper-elevated)] p-5 md:p-6 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 border-b border-[var(--rule-strong)] pb-2">
-                  <h3 className="font-display font-bold text-lg text-[var(--ink)]">
-                    Additional Agile Team Project
-                  </h3>
-                  <span className="font-mono text-xs font-bold text-[var(--cobalt)] tracking-wider">
-                    SECONDARY LEDGER · COLLABORATIVE DELIVERY
-                  </span>
-                </div>
-                <div className="p-4 bg-white border border-[var(--ink)] flex flex-col md:flex-row md:items-center justify-between gap-4 text-sm">
-                  <div className="space-y-1">
-                    <div className="font-mono text-xs font-bold text-[var(--cobalt)]">TEAM PROJECT // FULL-STACK</div>
-                    <div className="font-display font-bold text-base text-[var(--ink)]">AWD Full-Stack Platform</div>
-                    <p className="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed">
-                      Decoupled TypeScript / Node.js platform delivered as Core Team Member in a 3-person agile team.
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
-                    <Link
-                      href="/projects/awd-project"
-                      className="whitespace-nowrap shrink-0 px-3 py-2 text-sm font-semibold bg-[var(--cobalt)] text-white hover:bg-[#0c3c66] transition-colors"
-                    >
-                      Full Case Study ↗
-                    </Link>
-                    <a
-                      href="https://github.com/Avnish-Raut/AWD_Project"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="whitespace-nowrap shrink-0 px-3 py-2 text-sm font-semibold border border-[var(--rule-strong)] hover:border-[var(--ink)] text-[var(--ink)] transition-colors inline-flex items-center gap-1.5"
-                    >
-                      <Code2 size={15} />
-                      <span>GitHub ↗</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
             </div>
           </section>
 

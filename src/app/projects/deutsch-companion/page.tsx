@@ -59,7 +59,7 @@ export default function DeutschCompanionCaseStudy() {
             <span className="px-3 py-1 bg-white border border-[var(--rule-strong)] text-[var(--ink)]">PyMuPDF</span>
             <span className="px-3 py-1 bg-white border border-[var(--rule-strong)] text-[var(--ink)]">Manifest V3 Extension</span>
             <span className="px-3 py-1 bg-white border border-[var(--rule-strong)] text-[var(--ink)]">React 19</span>
-            <span className="px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-300 font-semibold font-mono">56 Test Files Passed</span>
+            <span className="px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-300 font-semibold font-mono">39 Test Files Passed</span>
           </div>
         </header>
 
@@ -94,10 +94,10 @@ export default function DeutschCompanionCaseStudy() {
               AUTOMATED VERIFICATION
             </div>
             <div className="font-mono text-3xl sm:text-4xl font-black text-emerald-700 tabular-nums">
-              56 SUITES
+              39 FILES
             </div>
             <div className="text-xs text-[var(--ink-muted)] leading-relaxed pt-1">
-              56 automated test files across <code className="font-mono font-semibold text-[var(--ink)]">pytest</code>, <code className="font-mono font-semibold text-[var(--ink)]">swift test</code>, and <code className="font-mono font-semibold text-[var(--ink)]">vitest</code>.
+              39 automated test files across <code className="font-mono font-semibold text-[var(--ink)]">pytest</code>, <code className="font-mono font-semibold text-[var(--ink)]">swift test</code>, and <code className="font-mono font-semibold text-[var(--ink)]">vitest</code>.
             </div>
           </div>
         </div>
@@ -272,7 +272,7 @@ export default function DeutschCompanionCaseStudy() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="p-3 bg-white border border-[var(--rule-strong)]">
                   <div className="text-[var(--ink-muted)] text-xs font-mono">SUITE COUNT</div>
-                  <div className="font-mono text-2xl font-bold text-emerald-700 tabular-nums">56 FILES</div>
+                  <div className="font-mono text-2xl font-bold text-emerald-700 tabular-nums">39 FILES</div>
                 </div>
                 <div className="p-3 bg-white border border-[var(--rule-strong)]">
                   <div className="text-[var(--ink-muted)] text-xs font-mono">RUNTIMES</div>

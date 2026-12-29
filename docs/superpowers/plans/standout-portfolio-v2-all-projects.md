@@ -1,4 +1,6 @@
-# Standout Portfolio v2 — All 6 Systems, CV PDF & Recruiter Conversion Upgrade
+# Standout Portfolio v2 — 5 Core Systems, Plain-English CV PDF & Recruiter Conversion Upgrade
+
+> **Shipped Scope Note (2026-12-29):** Final shipped scope intentionally focuses on the **5 core solo/upstream systems** (`TripPulse`, `Event Ticket Booking v2`, `JabRef PR #14963`, `DeutschCompanion`, `Usagi Buddy v0.6.3`), plain-English copy, and the LLM Requirements Ambiguity survey (`mlx-lora-reranker`, `aetherslice-reqforge`, and the secondary `AWD` card were excluded from the main showcase per user direction).
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `auto-ship` / `executing-plans` and `frontend-design` + `karpathy-guidelines` to implement this plan cleanly.
 

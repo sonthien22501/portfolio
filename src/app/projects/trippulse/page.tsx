@@ -59,7 +59,7 @@ export default function TripPulseCaseStudy() {
             <span className="px-3 py-1 bg-white border border-[var(--rule-strong)] text-[var(--ink)]">OpenAPI 3.0</span>
             <span className="px-3 py-1 bg-white border border-[var(--rule-strong)] text-[var(--ink)]">React 19</span>
             <span className="px-3 py-1 bg-white border border-[var(--rule-strong)] text-[var(--ink)]">Leaflet</span>
-            <span className="px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-300 font-semibold font-mono">31 Vitest Tests · 23 Test Files</span>
+            <span className="px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-300 font-semibold font-mono">31 Vitest Tests · 34 Test/Spec Files</span>
           </div>
         </header>
 
@@ -97,7 +97,7 @@ export default function TripPulseCaseStudy() {
               31 VITEST
             </div>
             <div className="text-xs text-[var(--ink-muted)] leading-relaxed pt-1">
-              23 Maven and Vitest test files covering backend contracts and frontend flows.
+              34 Maven, Vitest, and OpenAPI test/spec files covering backend contracts and frontend flows.
             </div>
           </div>
         </div>
@@ -302,7 +302,7 @@ export default function TripPulseCaseStudy() {
                 <div className="font-mono text-xs font-bold text-emerald-700">FRONTEND VERIFICATION</div>
                 <div className="font-bold text-sm text-[var(--ink)]">31 Vitest Tests</div>
                 <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
-                  React 19 and Leaflet UI behavior verified by 31 Vitest tests across 23 total Maven/Vitest test files.
+                  React 19 and Leaflet UI behavior verified by 31 Vitest tests across 34 total Maven/Vitest/OpenAPI test and spec files.
                 </p>
               </div>
             </div>

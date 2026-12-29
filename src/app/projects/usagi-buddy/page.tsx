@@ -65,7 +65,8 @@ export default function UsagiBuddyCaseStudy() {
             <span className="px-3 py-1 bg-white border border-[var(--rule-strong)] text-[var(--ink)]">Node.js</span>
             <span className="px-3 py-1 bg-white border border-[var(--rule-strong)] text-[var(--ink)]">i18n (8 Locales)</span>
             <span className="px-3 py-1 bg-white border border-[var(--rule-strong)] text-[var(--ink)]">macOS &amp; Windows</span>
-            <span className="px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-300 font-semibold font-mono">17 Vitest Suites Passed</span>
+            <span className="px-3 py-1 bg-white border border-[var(--rule-strong)] text-[var(--ink)]">v0.6.3 Release</span>
+            <span className="px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-300 font-semibold font-mono">22 Vitest Suites Passed</span>
           </div>
         </header>
 
@@ -100,7 +101,7 @@ export default function UsagiBuddyCaseStudy() {
               UNIT TEST SUITES
             </div>
             <div className="font-mono text-3xl sm:text-4xl font-black text-emerald-700 tabular-nums">
-              17 SUITES
+              22 SUITES
             </div>
             <div className="text-xs text-[var(--ink-muted)] leading-relaxed pt-1">
               Deterministic Vitest suites covering physics equations, store persistence, i18n localization, and alpha hit-testing.
@@ -376,7 +377,7 @@ export default function UsagiBuddyCaseStudy() {
             <div className="hatch-zone p-4 border border-[var(--rule-strong)] flex items-center gap-3">
               <CheckCircle2 size={18} className="text-emerald-700 shrink-0" />
               <div className="text-xs sm:text-sm text-[var(--ink)] font-sans">
-                <strong className="text-[var(--ink)]">Factual Proof:</strong> Full open-source repository published at <a href="https://github.com/sonthien22501/usagi-buddy" target="_blank" rel="noreferrer" className="text-[var(--cobalt)] font-semibold hover:underline">github.com/sonthien22501/usagi-buddy</a> with complete TypeScript source code, 17 Vitest suites, and GitHub Actions CI.
+                <strong className="text-[var(--ink)]">Factual Proof:</strong> Full open-source repository and v0.6.3 installers published at <a href="https://github.com/sonthien22501/usagi-buddy" target="_blank" rel="noreferrer" className="text-[var(--cobalt)] font-semibold hover:underline">github.com/sonthien22501/usagi-buddy</a> with complete TypeScript source code, 22 Vitest suites, and GitHub Actions CI.
               </div>
             </div>
           </section>
