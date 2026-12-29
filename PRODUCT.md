@@ -59,8 +59,7 @@ A **Backend & Distributed Systems Engineer** who combines enterprise-grade backe
   - **DeutschCompanion:** 4-surface local-first platform (Swift 6 macOS daemon with NSWorkspace/CGWindowListCopyWindowInfo/launchd HUD + WKWebView, Python 3.13 FastAPI + SQLite `:8765`, PyMuPDF + macOS Vision `de-DE` zero-skip OCR ledger A1.1–B1.2 + Anna TTS, Manifest V3 YouTube Shadow-DOM trilingual DE/EN/VI dock with [der/die/das] tags, React 19 studio), 56 test files across pytest, swift test, and vitest. GitHub: `https://github.com/sonthien22501/German-Learning`.
   - **JabRef Researcher Cockpit:** Official MERGED upstream PR `JabRef/jabref#14963` (`feat: Add PDF Upload endpoint to EntryResource`) plus WebExtension DOM scrapers for IEEE Xplore, arXiv, and Google Scholar over local loopback REST IPC. GitHub: `https://github.com/JabRef/jabref/pull/14963`.
   - **Usagi Buddy:** Cross-platform desktop companion built with Electron 33, TypeScript, and HTML5 2D Canvas. 60 FPS physics engine, per-pixel click-through hit-testing (`setIgnoreMouseEvents` forward mode), 4-window IPC synchronization, 8-locale recurring quest parser, 17 Vitest test suites. GitHub: `https://github.com/sonthien22501/usagi-buddy`.
-- **Additional Team & Program Analysis Repositories:**
-  - **AetherSlice & ReqForge:** TypeScript AST/CFG/PDG Slicer & ISO-29148 BM25 Traceability Monorepo. GitHub: `https://github.com/sonthien22501/aetherslice-reqforge`.
+- **Additional Team Project:**
   - **Advanced Web Development (AWD):** End-to-end TypeScript & Node.js decoupled frontend/backend architecture built in a 3-person agile team (Core Team Member alongside Avnish Raut and peers). GitHub: `https://github.com/Avnish-Raut/AWD_Project`.
 - **Academic Research:**
   - **Program Slicing in Automated Program Repair (R&D Group Project):** Slicer4J, Soot, JUnit, and Defects4J empirical pipeline extracting dynamic backward slices for LLM token-context pruning (68.4% reduction).

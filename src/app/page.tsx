@@ -222,8 +222,8 @@ const SHEETS: Record<string, SheetData> = {
       desc: 'Dynamic backward slicing isolating minimal fault-relevant execution traces.',
     },
     route: '#research',
-    githubUrl: 'https://github.com/sonthien22501/aetherslice-reqforge',
-    githubLabel: 'AetherSlice & ReqForge ↗',
+    githubUrl: 'https://github.com/sonthien22501',
+    githubLabel: 'GitHub Research Profile ↗',
     badge: 'Empirical SE · Java',
     stack: ['Java', 'Slicer4J', 'Soot IR', 'JUnit 5', 'LLM Prompt Engineering'],
     concurrencySpecs: {
@@ -235,7 +235,7 @@ const SHEETS: Record<string, SheetData> = {
     summary:
       'Feeding entire multi-thousand line enterprise codebases to LLMs for automated program repair exhausts prompt context limits and induces hallucinated modifications.',
     solution:
-      'Engineered an empirical evaluation pipeline combining Slicer4J, Soot, and JUnit to isolate exact dynamic backward slices for failing tests, pruning 68.4% of irrelevant tokens while retaining 100% of causal defect statements. Companion TypeScript AST/CFG/PDG slicer and ISO-29148 BM25 traceability tooling is published in AetherSlice & ReqForge.',
+      'Engineered an empirical evaluation pipeline combining Slicer4J, Soot, and JUnit to isolate exact dynamic backward slices for failing tests, pruning 68.4% of irrelevant tokens while retaining 100% of causal defect statements.',
     verified: 'VERIFIED: SLICER4J · SOOT · DEFECTS4J · 68.4% TOKEN REDUCTION',
   },
 };
@@ -1221,58 +1221,40 @@ export default function Home() {
                 );
               })}
 
-              {/* ADDITIONAL TEAM & PROGRAM ANALYSIS REPOSITORIES */}
+              {/* ADDITIONAL TEAM PROJECT */}
               <div className="border-2 border-[var(--ink)] bg-[var(--paper-elevated)] p-5 md:p-6 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 border-b border-[var(--rule-strong)] pb-2">
                   <h3 className="font-display font-bold text-lg text-[var(--ink)]">
-                    Additional Team &amp; Program Analysis Repositories
+                    Additional Agile Team Project
                   </h3>
                   <span className="font-mono text-xs font-bold text-[var(--cobalt)] tracking-wider">
-                    SECONDARY LEDGER · FULL SAAS &amp; RESEARCH RANGE
+                    SECONDARY LEDGER · COLLABORATIVE DELIVERY
                   </span>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                  <div className="p-4 bg-white border border-[var(--ink)] space-y-2">
-                    <div className="font-mono text-xs font-bold text-[var(--cobalt)]">RESEARCH TOOLING // TYPESCRIPT</div>
-                    <div className="font-display font-bold text-base text-[var(--ink)]">AetherSlice &amp; ReqForge</div>
-                    <p className="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed">
-                      TypeScript AST/CFG/PDG Slicer &amp; ISO-29148 BM25 Traceability Monorepo.
-                    </p>
-                    <div className="flex flex-wrap items-center gap-2 pt-1">
-                      <a
-                        href="https://github.com/sonthien22501/aetherslice-reqforge"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="whitespace-nowrap shrink-0 px-3 py-2 text-sm font-semibold border border-[var(--rule-strong)] hover:border-[var(--ink)] text-[var(--ink)] transition-colors inline-flex items-center gap-1.5"
-                      >
-                        <Code2 size={15} />
-                        <span>GitHub ↗</span>
-                      </a>
-                    </div>
-                  </div>
-                  <div className="p-4 bg-white border border-[var(--ink)] space-y-2">
+                <div className="p-4 bg-white border border-[var(--ink)] flex flex-col md:flex-row md:items-center justify-between gap-4 text-sm">
+                  <div className="space-y-1">
                     <div className="font-mono text-xs font-bold text-[var(--cobalt)]">TEAM PROJECT // FULL-STACK</div>
                     <div className="font-display font-bold text-base text-[var(--ink)]">AWD Full-Stack Platform</div>
                     <p className="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed">
                       Decoupled TypeScript / Node.js platform delivered as Core Team Member in a 3-person agile team.
                     </p>
-                    <div className="flex flex-wrap items-center gap-2 pt-1">
-                      <Link
-                        href="/projects/awd-project"
-                        className="whitespace-nowrap shrink-0 px-3 py-2 text-sm font-semibold bg-[var(--cobalt)] text-white hover:bg-[#0c3c66] transition-colors"
-                      >
-                        Full Case Study ↗
-                      </Link>
-                      <a
-                        href="https://github.com/Avnish-Raut/AWD_Project"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="whitespace-nowrap shrink-0 px-3 py-2 text-sm font-semibold border border-[var(--rule-strong)] hover:border-[var(--ink)] text-[var(--ink)] transition-colors inline-flex items-center gap-1.5"
-                      >
-                        <Code2 size={15} />
-                        <span>GitHub ↗</span>
-                      </a>
-                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <Link
+                      href="/projects/awd-project"
+                      className="whitespace-nowrap shrink-0 px-3 py-2 text-sm font-semibold bg-[var(--cobalt)] text-white hover:bg-[#0c3c66] transition-colors"
+                    >
+                      Full Case Study ↗
+                    </Link>
+                    <a
+                      href="https://github.com/Avnish-Raut/AWD_Project"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="whitespace-nowrap shrink-0 px-3 py-2 text-sm font-semibold border border-[var(--rule-strong)] hover:border-[var(--ink)] text-[var(--ink)] transition-colors inline-flex items-center gap-1.5"
+                    >
+                      <Code2 size={15} />
+                      <span>GitHub ↗</span>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -1383,7 +1365,7 @@ export default function Home() {
                   Orchestrated an empirical evaluation pipeline combining <strong className="text-[var(--ink)]">Slicer4J</strong>, <strong className="text-[var(--ink)]">Soot</strong>, <strong className="text-[var(--ink)]">JUnit</strong>, and <strong className="text-[var(--ink)]">Defects4J</strong> to extract minimal, fault-relevant execution traces from legacy Java codebases.
                 </p>
                 <p className="text-sm md:text-base text-[var(--ink-muted)] leading-relaxed max-w-[70ch] text-pretty">
-                  Designed a token-optimization methodology feeding dynamic program slices into Large Language Models (LLMs), reducing prompt context consumption by 68.4% and eliminating hallucinated edits in automated patch generation. Companion TypeScript static analysis tooling lives in <strong className="text-[var(--ink)]">AetherSlice &amp; ReqForge</strong> — a TypeScript AST/CFG/PDG slicer and ISO-29148 BM25 traceability monorepo.
+                  Designed a token-optimization methodology feeding dynamic program slices into Large Language Models (LLMs), reducing prompt context consumption by 68.4% and eliminating hallucinated edits in automated patch generation.
                 </p>
                 <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--rule)]">
                   <button
@@ -1392,18 +1374,9 @@ export default function Home() {
                   >
                     Quick Spec Drawer
                   </button>
-                  <a
-                    href="https://github.com/sonthien22501/aetherslice-reqforge"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="whitespace-nowrap shrink-0 px-3 py-2 text-xs font-semibold bg-[var(--cobalt)] text-white hover:bg-[#0c3c66] transition-colors inline-flex items-center gap-1.5"
-                  >
-                    <Code2 size={14} />
-                    <span>AetherSlice &amp; ReqForge ↗</span>
-                  </a>
                 </div>
                 <div className="text-xs font-semibold text-[var(--cobalt)] pt-2 border-t border-[var(--rule)]">
-                  Stack: Java · Slicer4J · Soot IR · JUnit 5 · Defects4J · TypeScript AST/CFG/PDG
+                  Stack: Java · Slicer4J · Soot IR · JUnit 5 · Defects4J
                 </div>
               </div>
 

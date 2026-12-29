@@ -33,4 +33,4 @@
 - [x] Usagi-Buddy desktop companion & AWD agile team case studies added
 - [x] Button overflow and font readability fixes implemented
 - [x] Finish review & `DESIGN.md` documentation
-- [x] Standout Portfolio v2: 5 featured systems, 2 new case study routes (`trippulse`, `deutsch-companion`), Ticket Booking v2 Saga upgrade, Download CV PDF CTAs, recruiter availability banner, AetherSlice & ReqForge links, Contract-First Engineering methodology.
+- [x] Standout Portfolio v2: 5 featured systems, 2 new case study routes (`trippulse`, `deutsch-companion`), Ticket Booking v2 Saga upgrade, Download CV PDF CTAs, recruiter availability banner, Contract-First Engineering methodology.
