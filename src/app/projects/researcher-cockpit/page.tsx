@@ -17,7 +17,7 @@ export default function ResearcherCockpitCaseStudy() {
             <span>← Back to Portfolio</span>
           </Link>
           <span className="font-mono text-xs text-[var(--cobalt)] font-semibold hidden sm:inline">
-            PROJECT 2 // CROSS-ENVIRONMENT IPC BRIDGE
+            PROJECT 3 // MERGED OPEN-SOURCE PR
           </span>
         </div>
 

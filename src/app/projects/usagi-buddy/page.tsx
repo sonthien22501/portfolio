@@ -17,7 +17,7 @@ export default function UsagiBuddyCaseStudy() {
             <span>← Back to Portfolio</span>
           </Link>
           <span className="font-mono text-xs text-[var(--cobalt)] font-semibold hidden sm:inline">
-            PROJECT 3 // MULTI-WINDOW IPC &amp; 60 FPS CANVAS PHYSICS
+            PROJECT 5 // DESKTOP APP &amp; 60 FPS CANVAS
           </span>
         </div>
 

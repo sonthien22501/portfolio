@@ -42,19 +42,19 @@ interface SheetData {
 const SHEETS: Record<string, SheetData> = {
   trippulse: {
     id: 'trippulse',
-    sheetCode: 'PROJECT 1 // DISTRIBUTED MICROSERVICES TOPOLOGY',
-    title: 'TripPulse — EU Multimodal Mobility Platform',
-    headline: 'Fault-Isolated 4-Service BFF Fan-Out with Explicit PARTIAL Degradation',
-    subtitle: 'Java 21 · Spring Boot 3.4 · MOTIS/Transitous GTFS · PostgreSQL 16 · Caffeine · OpenAPI 3.0',
+    sheetCode: 'PROJECT 1 // JAVA 21 & SPRING BOOT 3.4',
+    title: 'TripPulse — European Train & Trip Planning Platform',
+    headline: '4-Service Java 21 Platform with Graceful Fallbacks',
+    subtitle: 'Java 21 · Spring Boot 3.4 · MOTIS EU Rail & D-Ticket · PostgreSQL 16 · Caffeine · OpenAPI 3.0',
     primaryMetric: {
       value: '4 SERVICES',
-      label: 'SPRING BOOT 3.4 TOPOLOGY',
-      desc: 'Gateway BFF with parallel fan-out to mobility, context, and itinerary services.',
+      label: 'SPRING BOOT 3.4 BACKEND',
+      desc: 'API gateway calling mobility, context, and itinerary services in parallel.',
     },
     secondaryMetric: {
       value: 'PARTIAL',
-      label: 'CIRCUIT-BREAKER CONTRACT',
-      desc: 'Explicit degraded status with correlation-ID error envelopes and never HTTP 200 on error.',
+      label: 'GRACEFUL FALLBACKS',
+      desc: 'Returns working partial trip plans if a live external API goes down, with clear error tracking.',
     },
     route: '/projects/trippulse',
     githubUrl: 'https://github.com/sonthien22501/Mashup-Project',
@@ -62,65 +62,65 @@ const SHEETS: Record<string, SheetData> = {
     badge: 'Microservices · Java 21',
     stack: ['Java 21', 'Spring Boot 3.4', 'PostgreSQL 16', 'Flyway', 'Caffeine Cache', 'OpenAPI 3.0', 'React 19', 'Leaflet'],
     concurrencySpecs: {
-      protocol: 'REST / OpenAPI 3.0 BFF Fan-Out',
+      protocol: 'REST / OpenAPI 3.0 Parallel Requests',
       lockModel: 'Circuit Breaker + Caffeine Cache',
-      isolation: 'Per-Service Failure Isolation (PARTIAL)',
+      isolation: 'Per-Service Fallback (status: PARTIAL)',
       latency: '23 test files · 31 Vitest frontend tests',
     },
     summary:
-      'EU multimodal trip planning joins heterogeneous GTFS transit, weather, holiday, and POI APIs. Sequential composition adds tail latency and lets one failing third-party upstream cascade into a total planning failure.',
+      'Planning a trip across Europe combines live train schedules, weather forecasts, public holidays, and local landmarks. Calling external APIs one by one is slow, and if one third-party provider goes down, the whole trip search fails.',
     solution:
-      'Engineered four Spring Boot 3.4 services: api-gateway parallel BFF fan-out, mobility-service MOTIS/Transitous GTFS and D-Ticket rail+street routing with Caffeine, context-service Open-Meteo + Nager.Date + Wikipedia/Overpass POIs, and itinerary-ai-service JPA persistence with PostgreSQL 16, Flyway, and grounded Spot Story generation. Circuit breakers return status: PARTIAL and @RestControllerAdvice guarantees correlation-ID error envelopes — never HTTP 200 on error.',
-    verified: 'VERIFIED: 4 SERVICES · PARTIAL DEGRADATION · 31 VITEST · 23 TEST FILES',
+      'Built 4 Spring Boot 3.4 (Java 21) services inside Docker Compose: an API gateway that fetches data in parallel, a mobility service for European rail and Deutschland-Ticket routes with Caffeine caching, a context service for weather, holidays, and landmarks, and an itinerary service backed by PostgreSQL 16 and Flyway. If an external API times out, the app degrades cleanly and still shows a partial trip plan instead of crashing.',
+    verified: 'VERIFIED: 4 SERVICES · PARTIAL FALLBACKS · 31 VITEST · 23 TEST FILES',
   },
   'ticket-booking': {
     id: 'ticket-booking',
-    sheetCode: 'PROJECT 2 // DISTRIBUTED SAGA & ACID CONCURRENCY',
-    title: 'Event Ticket Booking System (v2 Distributed Saga)',
-    headline: 'Zero-Overselling 6-Service Saga under 50x Row-Lock Contention',
-    subtitle: 'Go 1.22 · PostgreSQL 16 (5 Schemas) · Redis 7 · RabbitMQ DLX/DLQ · NGINX auth_request',
+    sheetCode: 'PROJECT 2 // GO MICROSERVICES & CONCURRENCY',
+    title: 'Event Ticket Booking System (v2)',
+    headline: '6-Service Go Booking Backend Tested Under 50x Seat Contention',
+    subtitle: 'Go 1.22 · PostgreSQL 16 (5 Schemas) · Redis 7 · RabbitMQ Queues · NGINX JWT Gateway',
     primaryMetric: {
       value: '1 / 50',
-      label: 'CONCURRENCY INVARIANT',
-      desc: 'Row-level lock resolution under 50 simultaneous seat requests. 0 oversold tickets and 24ms p99.',
+      label: 'SEAT LOCK TEST',
+      desc: '50 simultaneous requests for the exact same seat: 1 succeeds, 49 get clean conflict errors, 0 double-bookings.',
     },
     secondaryMetric: {
       value: '64 FILES',
-      label: 'AUTOMATED TEST SUITE',
-      desc: '64 test files covering the 1/50 seat invariant, Saga compensation, OWASP anti-IDOR, and OpenAPI 3.0.3 CI gate.',
+      label: 'AUTOMATED TESTS',
+      desc: '64 test files covering concurrent seat locking, payment rollbacks, login security, and OpenAPI checks.',
     },
     route: '/projects/ticket-booking',
     githubUrl: 'https://github.com/sonthien22501/ticket_booking_system',
     githubLabel: 'GitHub Repo ↗',
     badge: 'Microservices · Go',
-    stack: ['Go 1.22', 'PostgreSQL 16 (5 Schemas)', 'Redis 7', 'RabbitMQ (DLX/DLQ)', 'NGINX auth_request', 'OpenAPI 3.0.3', 'React', 'TypeScript'],
+    stack: ['Go 1.22', 'PostgreSQL 16 (5 Schemas)', 'Redis 7', 'RabbitMQ', 'NGINX JWT Gateway', 'OpenAPI 3.0.3', 'React', 'TypeScript'],
     concurrencySpecs: {
-      protocol: 'REST / NGINX auth_request JWT',
-      lockModel: 'SELECT ... FOR UPDATE + Redis 7 TTL Leases',
-      isolation: 'Database-per-Service · 5 PostgreSQL Schemas',
-      latency: '24ms p99 at 50 concurrent requests',
+      protocol: 'REST / NGINX Central JWT Auth',
+      lockModel: 'PostgreSQL SELECT ... FOR UPDATE + Redis TTL',
+      isolation: 'Separate PostgreSQL Schema per Service (5)',
+      latency: '24ms p99 under 50 concurrent requests',
     },
     summary:
-      'High-traffic ticketing platforms suffer catastrophic race conditions when simultaneous requests target the same seat. The v2 system also needs distributed transaction consistency, expired-hold cleanup, asynchronous notifications, strict service data ownership, and centralized identity verification.',
+      'When dozens of people try to buy the last concert seat at the exact same millisecond, simple backend code sells the same seat twice, leaves stale holds behind when payments fail, or leaks other users’ bookings.',
     solution:
-      'Upgraded the platform to six containerized Go services: api-gateway with central NGINX auth_request JWT verification, catalog-service, inventory-service with SELECT ... FOR UPDATE row locks plus Redis 7 atomic TTL hold leases, booking-service with a compensating Saga orchestrator and pure-Go %PDF-1.4 multi-currency VAT invoices, auth-service enforcing OWASP anti-IDOR and anti-privilege-escalation rules, and notification-service consuming RabbitMQ with Dead-Letter Exchanges/Queues (DLX/DLQ). Strict database-per-service isolation spans 5 PostgreSQL schemas with an OpenAPI 3.0.3 CI gate and 64 test files.',
-    verified: 'VERIFIED: 1 COMMITTED · 49 REJECTED · 0 OVERSOLD · 24MS P99 · 64 TESTS',
+      'Built 6 Dockerized Go services behind an NGINX gateway with central JWT checks: catalog, inventory (PostgreSQL row locks + Redis temporary holds), booking (automatic rollback if payment fails + PDF VAT invoice generator), auth (prevents role escalation and cross-user data leaks), and a RabbitMQ background worker with dead-letter retry queues for notifications. Each service owns its own PostgreSQL schema, verified by 64 test files.',
+    verified: 'VERIFIED: 1 BOOKED · 49 CONFLICTS · 0 DOUBLE-BOOKED · 24MS P99 · 64 TESTS',
   },
   'researcher-cockpit': {
     id: 'researcher-cockpit',
-    sheetCode: 'PROJECT 3 // MERGED UPSTREAM OPEN SOURCE',
-    title: 'JabRef Researcher Cockpit (Merged Upstream PR #14963)',
-    headline: 'Merged Upstream JabRef PR #14963 & Loopback WebExtension Bridge',
-    subtitle: 'Java (JDK 25) · JabRef Core · WebExtensions API · ESNext DOM Scrapers · IEEE / arXiv / Scholar',
+    sheetCode: 'PROJECT 3 // MERGED OPEN-SOURCE PR',
+    title: 'JabRef Researcher Cockpit (Merged PR #14963)',
+    headline: 'Merged Java Contribution to JabRef & Browser Metadata Importer',
+    subtitle: 'Java (JDK 25) · JabRef Core · WebExtensions API · JavaScript · IEEE / arXiv / Scholar',
     primaryMetric: {
       value: 'MERGED',
       label: 'UPSTREAM PR #14963',
-      desc: 'feat: Add PDF Upload endpoint to EntryResource merged into the official JabRef repository.',
+      desc: 'Added a new PDF Upload endpoint to JabRef’s EntryResource API, reviewed and merged by maintainers.',
     },
     secondaryMetric: {
       value: 'JDK 25',
-      label: 'RUNTIME COMPATIBILITY',
-      desc: 'Local desktop loopback REST IPC bridging browser sandboxes with JabRef core.',
+      label: 'DESKTOP JAVA API',
+      desc: 'Local REST bridge connecting browser extensions safely to the JabRef desktop app.',
     },
     route: '/projects/researcher-cockpit',
     githubUrl: 'https://github.com/JabRef/jabref/pull/14963',
@@ -128,65 +128,65 @@ const SHEETS: Record<string, SheetData> = {
     badge: 'Open Source · Java',
     stack: ['Java (JDK 25)', 'JabRef Core', 'WebExtensions API', 'JavaScript (ESNext)', 'DOM Scrapers'],
     concurrencySpecs: {
-      protocol: 'Local Loopback REST IPC',
-      lockModel: 'Synchronized Reference Ingestion Queue',
+      protocol: 'Local Loopback REST API',
+      lockModel: 'Queued Reference Import',
       isolation: 'Browser Sandbox Origin Isolation',
-      latency: '< 15ms payload serialization & transfer',
+      latency: '< 15ms local payload transfer',
     },
     summary:
-      'Academic researchers waste hundreds of hours manually copying metadata and organizing bibliographies across disparate portals like IEEE Xplore, arXiv, and Google Scholar.',
+      'Researchers lose hours manually copying paper titles, authors, DOIs, and PDFs from IEEE Xplore, arXiv, and Google Scholar into their local bibliography manager.',
     solution:
-      'Constructed a client-server bridge injecting WebExtension DOM scrapers into academic publishers, communicating over local loopback REST IPC with the JabRef desktop application. Contributed the official MERGED upstream pull request JabRef/jabref#14963 (feat: Add PDF Upload endpoint to EntryResource) directly into the JabRef core codebase.',
-    verified: 'VERIFIED: MERGED PR #14963 · JDK 25 · LOOPBACK REST IPC',
+      'Built a browser extension that extracts paper details directly from academic websites and sends them to the local JabRef desktop app over a local REST API. Contributed and merged upstream Pull Request #14963 (feat: Add PDF Upload endpoint to EntryResource) directly into the official JabRef Java codebase.',
+    verified: 'VERIFIED: MERGED PR #14963 · JDK 25 · LOCAL REST BRIDGE',
   },
   'deutsch-companion': {
     id: 'deutsch-companion',
-    sheetCode: 'PROJECT 4 // 4-SURFACE LOCAL-FIRST PLATFORM',
-    title: 'DeutschCompanion — 4-Surface German Learning Ecosystem',
-    headline: 'Swift 6 macOS Daemon, OCR Ledger & Trilingual YouTube Subtitle Dock',
-    subtitle: 'Swift 6 · Python 3.13 · FastAPI · SQLite · Vision OCR · PyMuPDF · Manifest V3 · React 19',
+    sheetCode: 'PROJECT 4 // MACOS, PYTHON & EXTENSION',
+    title: 'DeutschCompanion — Local-First German Study Suite',
+    headline: 'macOS Swift Menu-Bar App, PDF Textbook OCR & YouTube Subtitle Dock',
+    subtitle: 'Swift 6 · Python 3.13 · FastAPI · SQLite · macOS Vision OCR · Chrome/Brave Extension · React 19',
     primaryMetric: {
-      value: '4 SURFACES',
-      label: 'LOCAL-FIRST PLATFORM',
-      desc: 'Swift menu-bar/HUD daemon, FastAPI :8765 brain, OCR textbook ledger, MV3 YouTube dock + React 19 studio.',
+      value: '4 APPS',
+      label: 'SYNCED LOCAL SUITE',
+      desc: 'macOS Swift menu-bar app, Python FastAPI + SQLite backend, YouTube subtitle extension, and React web app.',
     },
     secondaryMetric: {
-      value: '56 SUITES',
-      label: 'AUTOMATED TEST FILES',
-      desc: '56 automated test files verified across pytest, swift test, and vitest.',
+      value: '56 FILES',
+      label: 'AUTOMATED TESTS',
+      desc: '56 test files across Python (pytest), Swift (swift test), and TypeScript (vitest).',
     },
     route: '/projects/deutsch-companion',
     githubUrl: 'https://github.com/sonthien22501/German-Learning',
     githubLabel: 'GitHub Repo ↗',
-    badge: 'Native + Local AI',
-    stack: ['Swift 6 (AppKit/WKWebView)', 'Python 3.13', 'FastAPI', 'SQLite', 'macOS Vision OCR', 'PyMuPDF', 'Manifest V3 Extension', 'React 19'],
+    badge: 'Swift · Python · React',
+    stack: ['Swift 6 (macOS AppKit)', 'Python 3.13', 'FastAPI', 'SQLite', 'macOS Vision OCR', 'PyMuPDF', 'Manifest V3 Extension', 'React 19'],
     concurrencySpecs: {
-      protocol: 'Local HTTP IPC · FastAPI :8765',
-      lockModel: 'SQLite Single-Writer Ledger',
-      isolation: 'On-Device Local-First Data Boundary',
+      protocol: 'Local HTTP API · FastAPI :8765',
+      lockModel: 'SQLite Local Study Database',
+      isolation: '100% Offline-Capable Local Storage',
       latency: '56 test files across pytest · swift test · vitest',
     },
     summary:
-      'Learning German alongside daily work and media creates constant context-switching friction across textbooks, subtitle players, flashcard apps, and desktop lookups. Cloud-only tools fragment progress and break offline study workflows.',
+      'Learning German alongside university and coding splits study time across PDF textbooks, YouTube videos, and flashcard apps. Switching tools breaks focus and makes it hard to build a daily habit.',
     solution:
-      'Built a local-first 4-surface ecosystem: a native Swift 6 menu-bar word ticker and fullscreen game-aware click-through HUD daemon (NSWorkspace + CGWindowListCopyWindowInfo + launchd KeepAlive + WKWebView), a Python 3.13 FastAPI + SQLite local brain on :8765, a zero-skip PDF textbook ingestor covering A1.1–B1.2 with PyMuPDF + macOS Vision de-DE OCR and Anna TTS, a Manifest V3 YouTube Shadow-DOM trilingual DE/EN/VI subtitle dock with [der/die/das] grammar tagging, and a React 19 study/exam studio. Verified by 56 test files across pytest, swift test, and vitest.',
-    verified: 'VERIFIED: 4 SURFACES · FASTAPI :8765 · 56 TEST FILES',
+      'Built an offline-first German study suite linking 4 apps: a native macOS Swift 6 menu-bar ticker and fullscreen-aware overlay, a Python FastAPI + SQLite backend on port 8765, a PDF textbook importer using PyMuPDF and macOS Vision OCR to turn A1–B1 textbook pages into flashcards, a browser extension showing German/English/Vietnamese YouTube subtitles side-by-side, and a React 19 practice web app.',
+    verified: 'VERIFIED: 4 CONNECTED APPS · FASTAPI :8765 · 56 TEST FILES',
   },
   'usagi-buddy': {
     id: 'usagi-buddy',
-    sheetCode: 'PROJECT 5 // MULTI-WINDOW IPC & CANVAS PHYSICS',
-    title: 'Usagi Buddy',
-    headline: 'Multi-Window Transparent Desktop Companion & 60 FPS Physics Engine',
+    sheetCode: 'PROJECT 5 // DESKTOP APP & CANVAS',
+    title: 'Usagi Buddy — Desktop Companion App',
+    headline: 'Cross-Platform Electron Companion with 60 FPS Canvas & Click-Through',
     subtitle: 'Electron 33 · TypeScript 5 · HTML5 Canvas 2D · Node.js · 17 Vitest Suites',
     primaryMetric: {
       value: '60 FPS',
-      label: 'PHYSICS ANIMATION',
-      desc: 'Real-time kick-and-glide swimming and cursor attraction physics loop.',
+      label: 'SMOOTH ANIMATION',
+      desc: 'Smooth 60 FPS canvas movement with cursor tracking across multi-monitor setups.',
     },
     secondaryMetric: {
       value: '17 SUITES',
-      label: 'TEST COVERAGE',
-      desc: '17 Vitest unit test suites validating physics, stores, i18n localization, and hit-testing.',
+      label: 'UNIT TEST SUITES',
+      desc: '17 Vitest test suites verifying animations, saved notes, 8-language support, and click-through.',
     },
     route: '/projects/usagi-buddy',
     githubUrl: 'https://github.com/sonthien22501/usagi-buddy',
@@ -194,49 +194,49 @@ const SHEETS: Record<string, SheetData> = {
     badge: 'Desktop App · Electron',
     stack: ['Electron 33', 'TypeScript 5', 'HTML5 Canvas 2D', 'Node.js', 'esbuild', 'Vitest'],
     concurrencySpecs: {
-      protocol: 'Asynchronous Electron IPC Bridge',
-      lockModel: 'Event-Driven Main/Renderer State Synchronization',
-      isolation: 'Context-Isolated Preload Scripts with Per-Pixel Alpha Hit-Testing',
-      latency: '< 16.6ms per-frame render deadline (60 FPS)',
+      protocol: 'Electron Multi-Window IPC',
+      lockModel: 'Synchronized Main/Renderer State',
+      isolation: 'Per-Pixel Transparent Click-Through',
+      latency: '< 16.6ms per frame (60 FPS)',
     },
     summary:
-      'Transparent desktop companions frequently cause severe usability degradation: full-screen overlays intercept clicks meant for underlying productivity apps, while multi-window synchronization (settings, timers, sticky notes) leads to stale window state and high CPU load.',
+      'Transparent desktop overlays often block mouse clicks meant for your editor or browser, and keeping sticky notes, timers, and settings in sync across multiple windows easily causes stale state.',
     solution:
-      'Engineered an event-driven Electron architecture with dynamic per-pixel click-through hit-testing (setIgnoreMouseEvents forward mode via ghostModeController.ts), an HTML5 Canvas 2D physics engine running at 60 FPS, a synchronized 4-window IPC topology, and an 8-locale natural-language recurring quest parser verified across 17 Vitest test suites.',
-    verified: 'VERIFIED: 60 FPS CANVAS · 17 VITEST SUITES · ALPHA HIT-TEST',
+      'Built a packaged macOS and Windows desktop app in Electron and TypeScript with per-pixel transparent click-through so empty screen space never blocks your work, a 60 FPS HTML5 Canvas animation loop, 4 synchronized windows, and a natural-language recurring task parser in 8 languages — verified by 17 Vitest test suites.',
+    verified: 'VERIFIED: 60 FPS CANVAS · 17 VITEST SUITES · MACOS & WINDOWS',
   },
   'slicer4j-research': {
     id: 'slicer4j-research',
-    sheetCode: 'RESEARCH 1 // EMPIRICAL SE PIPELINE',
-    title: 'Program Slicing in Automated Program Repair',
-    headline: 'Dynamic Bytecode Slicing for LLM Token Context Optimization',
-    subtitle: 'Slicer4J · Soot Intermediate Representation · JUnit · Token Pruning',
+    sheetCode: 'RESEARCH 1 // AUTOMATED BUG FIXING',
+    title: 'Program Slicing for Automated Bug Fixing',
+    headline: 'Trimming Unrelated Java Code to Help LLMs Fix Bugs Accurately',
+    subtitle: 'Java · Slicer4J · Soot · JUnit 5 · Defects4J',
     primaryMetric: {
       value: '-68.4%',
-      label: 'TOKEN REDUCTION',
-      desc: 'Context window reduction feeding dynamic slices to repair LLMs without signal loss.',
+      label: 'SMALLER PROMPTS',
+      desc: 'Cuts out 68.4% of unrelated source code before sending failing Java code to an LLM.',
     },
     secondaryMetric: {
       value: 'Slicer4J',
-      label: 'BYTECODE INSTRUMENTATION',
-      desc: 'Dynamic backward slicing isolating minimal fault-relevant execution traces.',
+      label: 'EXECUTION TRACING',
+      desc: 'Traces which lines actually ran during a failing test to isolate the root cause.',
     },
     route: '#research',
     githubUrl: 'https://github.com/sonthien22501',
-    githubLabel: 'GitHub Research Profile ↗',
-    badge: 'Empirical SE · Java',
-    stack: ['Java', 'Slicer4J', 'Soot IR', 'JUnit 5', 'LLM Prompt Engineering'],
+    githubLabel: 'GitHub Profile ↗',
+    badge: 'Research · Java',
+    stack: ['Java', 'Slicer4J', 'Soot', 'JUnit 5', 'Defects4J'],
     concurrencySpecs: {
       protocol: 'JVM Dynamic Execution Tracer',
       lockModel: 'Thread-Local Trace Collection',
-      isolation: 'Sandboxed Fault Reproduction Harness',
-      latency: 'Deterministic backward traversal in O(E)',
+      isolation: 'Sandboxed Bug Reproduction Runner',
+      latency: 'Linear backward trace traversal',
     },
     summary:
-      'Feeding entire multi-thousand line enterprise codebases to LLMs for automated program repair exhausts prompt context limits and induces hallucinated modifications.',
+      'Pasting thousands of lines of Java code into an LLM to fix a bug wastes context limits and causes the model to edit unrelated parts of the codebase.',
     solution:
-      'Engineered an empirical evaluation pipeline combining Slicer4J, Soot, and JUnit to isolate exact dynamic backward slices for failing tests, pruning 68.4% of irrelevant tokens while retaining 100% of causal defect statements.',
-    verified: 'VERIFIED: SLICER4J · SOOT · DEFECTS4J · 68.4% TOKEN REDUCTION',
+      'Built an evaluation pipeline using Slicer4J, Soot, and JUnit on real Defects4J bugs to extract only the lines of code that actually affected the failing test — shrinking prompt size by 68.4% while keeping the buggy lines intact.',
+    verified: 'VERIFIED: SLICER4J · SOOT · DEFECTS4J · 68.4% SMALLER PROMPTS',
   },
 };
 
@@ -262,120 +262,120 @@ interface FeaturedSystem {
 const FEATURED_SYSTEMS: FeaturedSystem[] = [
   {
     key: 'trippulse',
-    title: 'TripPulse — EU Multimodal Mobility Platform',
-    kicker: 'DISTRIBUTED MICROSERVICES · JAVA 21 · SPRING BOOT 3.4 · OPENAPI 3.0',
+    title: 'TripPulse — European Train & Trip Planning Platform',
+    kicker: 'JAVA 21 · SPRING BOOT 3.4 · POSTGRESQL 16 · OPENAPI 3.0',
     summary: (
       <>
-        Engineered four Spring Boot 3.4 services behind a parallel BFF fan-out:{' '}
+        Built four Spring Boot 3.4 services running together in Docker Compose:{' '}
         <code className="font-mono font-bold text-[var(--ink)] bg-[var(--paper)] px-1.5 py-0.5 border border-[var(--rule-strong)]">api-gateway</code>{' '}
-        aggregates <strong className="text-[var(--ink)]">mobility-service</strong> (MOTIS / Transitous GTFS rail+street routing, D-Ticket, Caffeine cache),{' '}
-        <strong className="text-[var(--ink)]">context-service</strong> (Open-Meteo weather, Nager.Date holidays, Wikipedia / Overpass POIs), and{' '}
-        <strong className="text-[var(--ink)]">itinerary-ai-service</strong> (PostgreSQL 16, Flyway, JPA, grounded Spot Story).
+        fetches data in parallel from <strong className="text-[var(--ink)]">mobility-service</strong> (live European train &amp; Deutschland-Ticket routing via MOTIS with Caffeine caching),{' '}
+        <strong className="text-[var(--ink)]">context-service</strong> (Open-Meteo weather, public holidays, and local landmarks), and{' '}
+        <strong className="text-[var(--ink)]">itinerary-ai-service</strong> (PostgreSQL 16, Flyway migrations, and saved trip plans).
       </>
     ),
     proof: {
-      badge: 'PARTIAL-FAILURE CONTRACT',
-      text: 'Circuit breakers degrade failing branches with status: PARTIAL, while @RestControllerAdvice guarantees { code, message, correlationId } error envelopes — never HTTP 200 on error.',
+      badge: 'GRACEFUL FALLBACKS',
+      text: 'If a live external API goes down, circuit breakers return a working partial trip plan (status: PARTIAL) and clear error responses instead of crashing the whole search.',
       tone: 'vermilion',
     },
     specs: [
       { label: 'Core Stack:', value: 'Java 21 / Spring Boot 3.4' },
       { label: 'Services:', value: '4 Spring Boot Modules' },
       { label: 'Data Layer:', value: 'PostgreSQL 16 · Flyway · Caffeine' },
-      { label: 'Contracts:', value: 'OpenAPI 3.0 · React 19 + Leaflet' },
-      { label: 'Verification:', value: '23 test files · 31 Vitest tests', valueClass: 'text-emerald-700' },
+      { label: 'Frontend:', value: 'React 19 · TypeScript · Leaflet' },
+      { label: 'Tests:', value: '23 test files · 31 Vitest tests', valueClass: 'text-emerald-700' },
     ],
   },
   {
     key: 'ticket-booking',
-    title: 'Event Ticket Booking System (v2 Distributed Saga)',
-    kicker: 'DISTRIBUTED SAGA · GO 1.22 · POSTGRESQL 16 (5 SCHEMAS) · REDIS 7 · RABBITMQ DLX/DLQ',
+    title: 'Event Ticket Booking System (v2)',
+    kicker: 'GO 1.22 · POSTGRESQL 16 (5 SCHEMAS) · REDIS 7 · RABBITMQ · NGINX JWT',
     summary: (
       <>
-        Upgraded to <strong className="text-[var(--ink)]">6 containerized Go services</strong> behind centralized NGINX{' '}
-        <code className="font-mono font-bold text-[var(--ink)] bg-[var(--paper)] px-1.5 py-0.5 border border-[var(--rule-strong)]">auth_request</code> JWT verification:{' '}
-        catalog, inventory (<code className="font-mono font-bold text-[var(--ink)] bg-[var(--paper)] px-1.5 py-0.5 border border-[var(--rule-strong)]">SELECT ... FOR UPDATE</code> row locks + Redis 7 atomic TTL hold leases), booking (compensating Saga + pure-Go %PDF-1.4 VAT tax invoices), auth (OWASP anti-IDOR/anti-escalation), and notification (RabbitMQ worker with DLX/DLQ fault isolation). Strict database-per-service isolation spans 5 PostgreSQL schemas with an OpenAPI 3.0.3 CI gate.
+        Built <strong className="text-[var(--ink)]">6 Dockerized Go services</strong> behind an NGINX gateway with centralized{' '}
+        <code className="font-mono font-bold text-[var(--ink)] bg-[var(--paper)] px-1.5 py-0.5 border border-[var(--rule-strong)]">auth_request</code> JWT login checks: catalog, inventory (<code className="font-mono font-bold text-[var(--ink)] bg-[var(--paper)] px-1.5 py-0.5 border border-[var(--rule-strong)]">SELECT ... FOR UPDATE</code> row locks + Redis temporary seat holds), booking (automatic rollback if payment fails + PDF tax invoices), auth (prevents role escalation and cross-user booking access), and a RabbitMQ background worker with retry/dead-letter queues.
       </>
     ),
     proof: {
-      badge: 'LOAD TEST RESOLUTION: 50 SIMULTANEOUS REQUESTS',
-      text: 'Exactly 1 booking commits (200 OK), 49 are rejected with conflict status, 0 seats are oversold, and p99 latency holds at 24ms — verified across 64 test files.',
+      badge: 'LOAD TEST: 50 REQUESTS FOR 1 SEAT AT ONCE',
+      text: 'Exactly 1 booking succeeds (200 OK), 49 get clean conflict errors, 0 seats are double-booked, and p99 response time stays at 24ms — verified across 64 test files.',
       tone: 'vermilion',
     },
     specs: [
       { label: 'Core Stack:', value: 'Go 1.22 · 6 Services' },
       { label: 'Data Layer:', value: 'PostgreSQL 16 (5 Schemas) + Redis 7' },
-      { label: 'Messaging:', value: 'RabbitMQ DLX/DLQ Workers' },
-      { label: 'Gateway:', value: 'NGINX auth_request JWT' },
-      { label: 'Verification:', value: '64 test files · OpenAPI 3.0.3 gate', valueClass: 'text-emerald-700' },
+      { label: 'Background Jobs:', value: 'RabbitMQ + Dead-Letter Queues' },
+      { label: 'Gateway:', value: 'NGINX Central JWT Verification' },
+      { label: 'Tests:', value: '64 test files · OpenAPI CI check', valueClass: 'text-emerald-700' },
     ],
   },
   {
     key: 'researcher-cockpit',
-    title: 'JabRef Researcher Cockpit (Merged Upstream PR #14963)',
-    kicker: 'MERGED OPEN SOURCE · JABREF CORE · JAVA JDK 25 · WEBEXTENSIONS API',
+    title: 'JabRef Researcher Cockpit (Merged PR #14963)',
+    kicker: 'MERGED OPEN SOURCE · JAVA JDK 25 · JABREF · BROWSER EXTENSION',
     summary: (
       <>
-        Official <strong className="text-emerald-700">MERGED upstream contribution</strong>{' '}
-        <code className="font-mono font-bold text-[var(--ink)] bg-[var(--paper)] px-1.5 py-0.5 border border-[var(--rule-strong)]">JabRef/jabref#14963 — feat: Add PDF Upload endpoint to EntryResource</code>, paired with a browser WebExtension scraping IEEE Xplore, arXiv, and Google Scholar. DOM scrapers extract metadata, PDFs, and citations over local loopback REST IPC into the JDK 25 JabRef desktop core.
+        Contributed and merged upstream pull request{' '}
+        <code className="font-mono font-bold text-[var(--ink)] bg-[var(--paper)] px-1.5 py-0.5 border border-[var(--rule-strong)]">JabRef/jabref#14963 — feat: Add PDF Upload endpoint to EntryResource</code>{' '}
+        into the official JabRef Java desktop application, paired with a browser extension that pulls paper metadata and PDFs from IEEE Xplore, arXiv, and Google Scholar over a local REST API.
       </>
     ),
     proof: {
       badge: 'MERGED UPSTREAM PR #14963',
-      text: 'PDF Upload endpoint to EntryResource merged into the official JabRef codebase via public pull request #14963.',
+      text: 'Reviewed and merged into the official JabRef open-source repository (Java JDK 25).',
       tone: 'emerald',
     },
     specs: [
-      { label: 'Upstream Status:', value: 'MERGED PR #14963', valueClass: 'font-mono text-emerald-700' },
-      { label: 'Backend Daemon:', value: 'Java (JDK 25 / JabRef Core)' },
-      { label: 'Client Sandbox:', value: 'JavaScript (ESNext) WebExtension' },
-      { label: 'Scraper Targets:', value: 'IEEE Xplore · arXiv · Scholar' },
-      { label: 'Transport:', value: 'Local Loopback REST IPC' },
+      { label: 'Status:', value: 'MERGED PR #14963', valueClass: 'font-mono text-emerald-700' },
+      { label: 'Desktop Backend:', value: 'Java (JDK 25 / JabRef Core)' },
+      { label: 'Browser Client:', value: 'JavaScript WebExtension' },
+      { label: 'Supported Sites:', value: 'IEEE Xplore · arXiv · Scholar' },
+      { label: 'Connection:', value: 'Local Loopback REST API' },
     ],
   },
   {
     key: 'deutsch-companion',
-    title: 'DeutschCompanion — 4-Surface German Learning Ecosystem',
-    kicker: 'MULTI-SURFACE NATIVE & LOCAL AI · SWIFT 6 + FASTAPI + MANIFEST V3',
+    title: 'DeutschCompanion — Local-First German Study Suite',
+    kicker: 'SWIFT 6 MACOS APP · PYTHON FASTAPI · VISION OCR · YOUTUBE EXTENSION · REACT 19',
     summary: (
       <>
-        Local-first four-surface platform: a native <strong className="text-[var(--ink)]">Swift 6</strong> menu-bar word ticker and fullscreen game-aware click-through HUD daemon (NSWorkspace + CGWindowListCopyWindowInfo + launchd KeepAlive + WKWebView), a <strong className="text-[var(--ink)]">Python 3.13 FastAPI + SQLite</strong> local brain on :8765, a zero-skip PDF textbook OCR ledger (A1.1–B1.2, PyMuPDF + macOS Vision de-DE + Anna TTS), a <strong className="text-[var(--ink)]">Manifest V3</strong> YouTube Shadow-DOM trilingual DE/EN/VI subtitle dock with [der/die/das] grammar tagging, and a React 19 study/exam studio.
+        Built my own offline-first German study tool connecting four apps: a native <strong className="text-[var(--ink)]">Swift 6</strong> macOS menu-bar word ticker and fullscreen-aware overlay, a <strong className="text-[var(--ink)]">Python 3.13 FastAPI + SQLite</strong> backend on port 8765, a PDF textbook importer (PyMuPDF + macOS Vision OCR) turning A1–B1 textbook pages into searchable flashcards, a Chrome/Brave extension showing German, English, and Vietnamese subtitles side-by-side on YouTube, and a React 19 web app.
       </>
     ),
     proof: {
       badge: '56 AUTOMATED TEST FILES',
-      text: 'Verified across three runtimes — pytest, swift test, and vitest — with every vocabulary and OCR state persisted locally in SQLite.',
+      text: 'Tested across all three languages (pytest, swift test, and vitest), with all vocabulary and textbook data stored locally in SQLite.',
       tone: 'cobalt',
     },
     specs: [
-      { label: 'Native Daemon:', value: 'Swift 6 AppKit / WKWebView' },
-      { label: 'Local Brain:', value: 'Python 3.13 FastAPI + SQLite :8765' },
-      { label: 'OCR Ingest:', value: 'PyMuPDF + Vision de-DE + TTS' },
-      { label: 'Surfaces:', value: 'MV3 Subtitle Dock + React 19 Studio' },
-      { label: 'Verification:', value: '56 test files · 3 runtimes', valueClass: 'text-emerald-700' },
+      { label: 'macOS App:', value: 'Swift 6 AppKit / WKWebView' },
+      { label: 'Backend API:', value: 'Python 3.13 FastAPI + SQLite :8765' },
+      { label: 'Textbook OCR:', value: 'PyMuPDF + macOS Vision + TTS' },
+      { label: 'Web & Browser:', value: 'YouTube Extension + React 19 App' },
+      { label: 'Tests:', value: '56 test files across 3 runtimes', valueClass: 'text-emerald-700' },
     ],
   },
   {
     key: 'usagi-buddy',
-    title: 'Usagi Buddy — Multi-Window Desktop Companion',
-    kicker: 'DESKTOP SYSTEMS · ELECTRON 33 · TYPESCRIPT 5 · HTML5 CANVAS 2D',
+    title: 'Usagi Buddy — Desktop Companion App',
+    kicker: 'ELECTRON 33 · TYPESCRIPT 5 · HTML5 CANVAS 2D · MACOS & WINDOWS',
     summary: (
       <>
-        Architected a cross-platform desktop companion with a 60 FPS HTML5 Canvas 2D physics loop (kick-and-glide swimming, cursor attraction, multi-monitor boundary clamping) and zero-latency per-pixel alpha hit-testing via{' '}
-        <code className="font-mono font-bold text-[var(--ink)] bg-[var(--paper)] px-1.5 py-0.5 border border-[var(--rule-strong)]">setIgnoreMouseEvents(true, &#123; forward: true &#125;)</code>, ensuring transparent overlay pixels never capture IDE or browser clicks. Synchronizes 4 windows over Electron IPC with an 8-locale natural-language recurring quest parser.
+        Built and packaged a cross-platform desktop companion with smooth 60 FPS HTML5 Canvas animations and per-pixel transparent click-through via{' '}
+        <code className="font-mono font-bold text-[var(--ink)] bg-[var(--paper)] px-1.5 py-0.5 border border-[var(--rule-strong)]">setIgnoreMouseEvents(true, &#123; forward: true &#125;)</code>, so empty overlay space never blocks clicks in your browser or IDE. Keeps 4 windows (overlay, dashboard, sticky notes, tray menu) in sync with a recurring task parser in 8 languages.
       </>
     ),
     proof: {
       badge: '17 VITEST SUITES PASSED',
-      text: 'Deterministic coverage for physics equations, per-pixel alpha hit-testing, state persistence, and 8-locale i18n.',
+      text: 'Automated tests cover canvas animations, transparent click-through, persistent notes, and 8-language support.',
       tone: 'emerald',
     },
     specs: [
       { label: 'Framework:', value: 'Electron 33 / TypeScript 5' },
-      { label: 'Physics Engine:', value: 'HTML5 Canvas 2D (60 FPS)' },
-      { label: 'Hit-Testing:', value: 'Per-Pixel Alpha Forwarding' },
-      { label: 'IPC Topology:', value: '4 Windows · Preload Isolation' },
-      { label: 'Verification:', value: '17 Vitest test suites', valueClass: 'text-emerald-700' },
+      { label: 'Graphics:', value: 'HTML5 Canvas 2D (60 FPS)' },
+      { label: 'Click-Through:', value: 'Per-Pixel Alpha Hit-Testing' },
+      { label: 'Windows:', value: '4 Synced Windows via IPC' },
+      { label: 'Tests:', value: '17 Vitest test suites', valueClass: 'text-emerald-700' },
     ],
   },
 ];
@@ -487,7 +487,7 @@ export default function Home() {
                 >
                   <span className="flex items-center gap-2">
                     <span className="text-[var(--cobalt)] font-mono font-bold text-xs">4.</span>
-                    <span className="font-semibold text-[var(--ink)]">Contract-First QA</span>
+                    <span className="font-semibold text-[var(--ink)]">How I Build</span>
                   </span>
                   <span className="text-[var(--ink-muted)]">↗</span>
                 </a>
@@ -1082,7 +1082,7 @@ export default function Home() {
                 </div>
                 <div>
                   <div className="font-display font-bold text-sm text-[var(--ink)]">
-                    IT Consultant — Spring Boot, Kafka, K8s
+                    IT Consultant (Training) — Spring Boot, Kafka, K8s
                   </div>
                   <div className="text-xs text-[var(--ink-muted)] mt-0.5">
                     Dec 2024 – Jan 2025 · Hanoi, Vietnam
@@ -1097,7 +1097,7 @@ export default function Home() {
                 </div>
                 <div>
                   <div className="font-display font-bold text-sm text-[var(--ink)]">
-                    Backend Intern — REST APIs &amp; Microservices
+                    Software Developer Intern — Java Spring Boot &amp; PHP
                   </div>
                   <div className="text-xs text-[var(--ink-muted)] mt-0.5">
                     Oct 2023 – Jan 2024 · Ho Chi Minh City, Vietnam
@@ -1115,7 +1115,7 @@ export default function Home() {
                     University of Hildesheim, Germany
                   </div>
                   <div className="text-xs text-slate-300 mt-0.5">
-                    Expected 2027 · Software Product Lines &amp; Systems
+                    66 / 120 ECTS · Expected 2027 · B.Sc. AUT (GPA 3.57)
                   </div>
                 </div>
               </div>
@@ -1132,10 +1132,10 @@ export default function Home() {
           <section id="systems" className="scroll-mt-8 space-y-8 font-sans">
             <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2 border-b-2 border-[var(--ink)] pb-3">
               <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[var(--ink)]">
-                Systems Engineering &amp; Distributed Architecture
+                Featured Projects &amp; Systems
               </h2>
               <span className="font-mono text-xs font-bold text-[var(--cobalt)] tracking-wider shrink-0">
-                1. PROJECTS &amp; SYSTEMS · 6 FEATURED SYSTEMS
+                1. PROJECTS &amp; SYSTEMS · 5 FEATURED SYSTEMS
               </span>
             </div>
 
@@ -1281,21 +1281,21 @@ export default function Home() {
                       <div className="font-display font-bold text-base text-[var(--cobalt)]">NETCOMPANY</div>
                       <div className="text-xs text-[var(--ink-muted)] mt-1">Hanoi, Vietnam</div>
                       <div className="text-xs font-semibold text-[var(--ink)] mt-2">Dec 2024 – Jan 2025</div>
-                      <div className="text-xs text-[var(--vermilion)] font-mono font-bold mt-1">IT CONSULTANT</div>
+                      <div className="text-xs text-[var(--vermilion)] font-mono font-bold mt-1">IT CONSULTANT (TRAINING)</div>
                     </td>
                     <td className="p-5 md:p-6 md:w-3/4 space-y-3 align-top">
                       <h3 className="font-display font-bold text-lg text-[var(--ink)] text-balance">
-                        Enterprise Java Spring Boot, Kafka Event Streaming &amp; Cloud Deployments
+                        Java Spring Boot Services, Kafka Messaging &amp; Kubernetes
                       </h3>
                       <ul className="space-y-2 text-sm md:text-base text-[var(--ink-muted)] leading-relaxed list-disc list-inside">
                         <li>
-                          Architected and implemented enterprise-grade solutions utilizing <strong className="text-[var(--ink)]">Java Spring Boot</strong>, integrating <strong className="text-[var(--ink)]">Apache Kafka</strong> for resilient event-driven message queuing.
+                          Built enterprise backend services in <strong className="text-[var(--ink)]">Java Spring Boot</strong> during a full-time engineering programme, using <strong className="text-[var(--ink)]">Apache Kafka</strong> for asynchronous messaging between services.
                         </li>
                         <li>
-                          Managed robust relational schema migrations and database state tracking using <strong className="text-[var(--ink)]">Liquibase</strong>.
+                          Managed versioned relational database schema updates with <strong className="text-[var(--ink)]">Liquibase</strong>.
                         </li>
                         <li>
-                          Containerized distributed microservices with <strong className="text-[var(--ink)]">Docker</strong> and configured orchestration manifests for deployment onto <strong className="text-[var(--ink)]">Kubernetes</strong> clusters.
+                          Packaged services into <strong className="text-[var(--ink)]">Docker</strong> containers and deployed them onto <strong className="text-[var(--ink)]">Kubernetes</strong> clusters.
                         </li>
                       </ul>
                       <div className="flex flex-wrap gap-1.5 pt-2 text-xs font-medium">
@@ -1318,14 +1318,14 @@ export default function Home() {
                     </td>
                     <td className="p-5 md:p-6 md:w-3/4 space-y-3 align-top">
                       <h3 className="font-display font-bold text-lg text-[var(--ink)] text-balance">
-                        Backend RESTful Services &amp; Agile Enterprise Development
+                        Backend REST APIs &amp; Agile Scrum Delivery
                       </h3>
                       <ul className="space-y-2 text-sm md:text-base text-[var(--ink-muted)] leading-relaxed list-disc list-inside">
                         <li>
-                          Engineered backend services by defining and building scalable CRUD and custom RESTful APIs utilizing <strong className="text-[var(--ink)]">Java Spring Boot</strong> and <strong className="text-[var(--ink)]">PHP</strong>.
+                          Built and maintained CRUD and custom REST APIs using <strong className="text-[var(--ink)]">Java Spring Boot</strong> and <strong className="text-[var(--ink)]">PHP</strong> for enterprise web applications.
                         </li>
                         <li>
-                          Collaborated in an Agile (Scrum) sprint lifecycle, participating in daily standups, code reviews, and cross-functional integration testing.
+                          Worked inside an Agile Scrum team — joining daily standups, code reviews, and integration testing across backend and frontend teams.
                         </li>
                       </ul>
                       <div className="flex flex-wrap gap-1.5 pt-2 text-xs font-medium">
@@ -1362,10 +1362,10 @@ export default function Home() {
                   <span className="font-mono text-xs font-bold text-[var(--cobalt)] shrink-0">R&amp;D PROJECT</span>
                 </div>
                 <p className="text-sm md:text-base text-[var(--ink-muted)] leading-relaxed max-w-[70ch] text-pretty">
-                  Orchestrated an empirical evaluation pipeline combining <strong className="text-[var(--ink)]">Slicer4J</strong>, <strong className="text-[var(--ink)]">Soot</strong>, <strong className="text-[var(--ink)]">JUnit</strong>, and <strong className="text-[var(--ink)]">Defects4J</strong> to extract minimal, fault-relevant execution traces from legacy Java codebases.
+                  Built a Java code-slicing pipeline using <strong className="text-[var(--ink)]">Slicer4J</strong>, <strong className="text-[var(--ink)]">Soot</strong>, and <strong className="text-[var(--ink)]">JUnit</strong> on real <strong className="text-[var(--ink)]">Defects4J</strong> bugs to extract only the lines of code that actually affected a failing test.
                 </p>
                 <p className="text-sm md:text-base text-[var(--ink-muted)] leading-relaxed max-w-[70ch] text-pretty">
-                  Designed a token-optimization methodology feeding dynamic program slices into Large Language Models (LLMs), reducing prompt context consumption by 68.4% and eliminating hallucinated edits in automated patch generation.
+                  Trimmed out 68.4% of unrelated source code before sending bugs to an LLM, keeping prompts inside context limits and reducing wrong edits during automated bug fixing.
                 </p>
                 <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--rule)]">
                   <button
@@ -1389,97 +1389,109 @@ export default function Home() {
                   <span className="font-mono text-xs font-bold text-[var(--cobalt)] shrink-0">SEMINAR PAPER</span>
                 </div>
                 <p className="text-sm md:text-base text-[var(--ink-muted)] leading-relaxed max-w-[70ch] text-pretty">
-                  Conducted a comparative empirical survey across <strong className="text-[var(--ink)]">10 peer-reviewed studies</strong> analyzing lexical, syntactic, semantic, and pragmatic ambiguity detection in Software Requirements Specifications (SRS) and agile user stories.
+                  Reviewed <strong className="text-[var(--ink)]">10 peer-reviewed studies</strong> on using LLMs to find unclear or ambiguous wording in software specifications and agile user stories.
                 </p>
                 <p className="text-sm md:text-base text-[var(--ink-muted)] leading-relaxed max-w-[70ch] text-pretty">
-                  Synthesized the trade-off between fine-tuned narrow-span encoders and wide-context frozen LLMs, demonstrating why <strong className="text-[var(--ink)]">structured distilled context</strong> cuts false alarms by 42% whereas raw full-document dumping degrades accuracy.
+                  Compared small fine-tuned models against long-context LLMs, showing that giving an LLM a <strong className="text-[var(--ink)]">short, structured project summary</strong> cuts false alarms by 42%, while pasting entire long specification PDFs actually lowers accuracy.
                 </p>
                 <div className="text-xs font-semibold text-[var(--cobalt)] pt-2 border-t border-[var(--rule)]">
-                  Focus: Empirical RE · Ambiguity Taxonomies · Structured Context Grounding · LLM Evaluation
+                  Focus: Requirements Engineering · Ambiguity Checking · Context Design · LLM Evaluation
                 </div>
               </div>
             </div>
 
             {/* Education Ledger Block */}
-            <div className="border-2 border-[var(--ink)] bg-[var(--paper-elevated)] p-6 md:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-              <div>
-                <h3 className="font-display font-bold text-xl text-[var(--ink)]">
-                  M.Sc. in Software Engineering
-                </h3>
-                <div className="font-sans text-sm text-[var(--cobalt)] font-semibold mt-1">
-                  University of Hildesheim · Lower Saxony, Germany
-                </div>
-                <div className="text-sm md:text-base text-[var(--ink-muted)] mt-2 max-w-2xl leading-relaxed">
-                  Specialization: Distributed Systems, Advanced Web Development, Software Product Lines (SPL), and Empirical Software Engineering Research.
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="border-2 border-[var(--ink)] bg-[var(--paper-elevated)] p-6 flex flex-col justify-between gap-4">
+                <div>
+                  <div className="font-mono text-xs font-bold text-emerald-700">M.SC. · 66 / 120 ECTS · EXPECTED 2027</div>
+                  <h3 className="font-display font-bold text-xl text-[var(--ink)] mt-1">
+                    M.Sc. in Software Engineering
+                  </h3>
+                  <div className="font-sans text-sm text-[var(--cobalt)] font-semibold mt-1">
+                    University of Hildesheim · Lower Saxony, Germany
+                  </div>
+                  <div className="text-sm text-[var(--ink-muted)] mt-2 leading-relaxed">
+                    Key grades: 1.7 Processes &amp; Management, 2.0 Advanced Web Development, 2.3 Software Architectures &amp; Requirements Engineering. Spoken languages: English (C1), Vietnamese (Native), German (A1.2 completed; actively learning toward B1).
+                  </div>
                 </div>
               </div>
 
-              <div className="font-sans text-right shrink-0 bg-white p-4 border border-[var(--ink)] space-y-1">
-                <div className="text-[var(--ink-muted)] text-xs font-mono">STATUS // DEGREE</div>
-                <div className="text-lg font-black font-mono text-[var(--ink)]">EXPECTED 2027</div>
-                <div className="text-emerald-700 text-xs font-bold font-mono">ACTIVE ENROLLMENT</div>
+              <div className="border-2 border-[var(--ink)] bg-white p-6 flex flex-col justify-between gap-4">
+                <div>
+                  <div className="font-mono text-xs font-bold text-[var(--cobalt)]">B.SC. · GPA 3.57 / 4.0 · 2019 – 2023</div>
+                  <h3 className="font-display font-bold text-xl text-[var(--ink)] mt-1">
+                    B.Sc. in Computer &amp; Information Sciences
+                  </h3>
+                  <div className="font-sans text-sm text-[var(--cobalt)] font-semibold mt-1">
+                    Auckland University of Technology · New Zealand
+                  </div>
+                  <div className="text-sm text-[var(--ink-muted)] mt-2 leading-relaxed">
+                    4 consecutive years on the Dean&apos;s Excellent-Student List · Gold (2018) &amp; Silver (2017) Medals in the STEM Olympiad 30/4.
+                  </div>
+                </div>
               </div>
             </div>
           </section>
 
-          {/* SECTION 4: CONTRACT-FIRST ENGINEERING & VERIFICATION */}
+          {/* SECTION 4: ENGINEERING WORKFLOW & AI-ASSISTED DELIVERY */}
           <section id="architecture" className="scroll-mt-8 space-y-8 font-sans">
             <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2 border-b-2 border-[var(--ink)] pb-3">
               <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[var(--ink)] text-balance">
-                Contract-First Engineering &amp; Automated Verification Methodology
+                How I Build &amp; Verify Software
               </h2>
               <span className="font-mono text-xs font-bold text-[var(--cobalt)] tracking-wider shrink-0">
-                4. CONTRACT-FIRST QA · OPENAPI GATES · CONCURRENCY STRESS
+                4. ENGINEERING WORKFLOW · CONTRACTS · TDD · CI/CD
               </span>
             </div>
 
             <div className="border border-[var(--ink)] bg-white p-6 md:p-8 space-y-6">
               <p className="text-sm md:text-base text-[var(--ink-muted)] leading-relaxed max-w-prose text-pretty">
-                Architecture, database locking, OpenAPI contracts, and security invariants are authored and verified deterministically. AI orchestration is used as disciplined engineering leverage — accelerating implementation while contracts, concurrency proofs, and release sign-off remain rigorous, reproducible engineering gates.
+                I use AI coding tools to move faster on repetitive code, but I never let them guess the architecture or skip tests. Every feature follows a clear, repeatable four-step workflow where I own the design, API contracts, security checks, and final review:
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {/* Gate 1 */}
+                {/* Step 1 */}
                 <div className="p-4 bg-[var(--paper)] border border-[var(--ink)] space-y-2">
                   <div className="font-mono text-xs font-bold text-[var(--cobalt)] pb-1 border-b border-[var(--rule)]">
-                    1. OPENAPI &amp; SCHEMA CONTRACTS
+                    1. PLAN &amp; API CONTRACTS
                   </div>
-                  <div className="font-bold text-sm text-[var(--ink)]">Interface &amp; Data Authority</div>
+                  <div className="font-bold text-sm text-[var(--ink)]">Design Before Coding</div>
                   <div className="text-xs text-[var(--ink-muted)] leading-relaxed">
-                    OpenAPI specifications, PostgreSQL schemas, and strict Go/TypeScript boundaries are defined before implementation.
+                    Define database schemas, OpenAPI specs, and clear service boundaries before writing implementation code.
                   </div>
                 </div>
 
-                {/* Gate 2 */}
+                {/* Step 2 */}
                 <div className="p-4 bg-[var(--paper)] border border-[var(--ink)] space-y-2">
                   <div className="font-mono text-xs font-bold text-[var(--cobalt)] pb-1 border-b border-[var(--rule)]">
-                    2. TDD &amp; AI-ACCELERATED IMPLEMENTATION
+                    2. TEST-DRIVEN CODING
                   </div>
                   <div className="font-bold text-sm text-[var(--ink)]">Failing Tests First</div>
                   <div className="text-xs text-[var(--ink-muted)] leading-relaxed">
-                    Requirements are reproduced as failing tests first; orchestrated workers execute RED→GREEN cycles inside contracted boundaries.
+                    Write failing unit or integration tests first, then use AI-assisted TDD loops to implement clean, minimal solutions.
                   </div>
                 </div>
 
-                {/* Gate 3 */}
+                {/* Step 3 */}
                 <div className="p-4 bg-[var(--paper)] border border-[var(--ink)] space-y-2">
                   <div className="font-mono text-xs font-bold text-[var(--cobalt)] pb-1 border-b border-[var(--rule)]">
-                    3. CONCURRENCY &amp; ANTI-IDOR STRESS GATES
+                    3. LOAD &amp; SECURITY CHECKS
                   </div>
-                  <div className="font-bold text-sm text-[var(--ink)]">Deterministic Invariants</div>
+                  <div className="font-bold text-sm text-[var(--ink)]">Prove Edge Cases</div>
                   <div className="text-xs text-[var(--ink-muted)] leading-relaxed">
-                    Row-lock contention races (50x seat spikes), Saga compensation, and OWASP anti-IDOR/anti-escalation rules are stress-verified.
+                    Stress-test concurrent seat locks, check rollback paths, verify auth/role permissions, and audit tests for weak assertions.
                   </div>
                 </div>
 
-                {/* Gate 4 */}
+                {/* Step 4 */}
                 <div className="p-4 bg-[var(--paper)] border border-[var(--ink)] space-y-2">
                   <div className="font-mono text-xs font-bold text-[var(--vermilion)] pb-1 border-b border-[var(--rule)]">
-                    4. CI/CD &amp; PRODUCTION SIGN-OFF
+                    4. CI &amp; CODE REVIEW
                   </div>
                   <div className="font-bold text-sm text-[var(--ink)]">Clean Release</div>
                   <div className="text-xs text-[var(--ink-muted)] leading-relaxed">
-                    OpenAPI 3.0.3 CI gates, typecheck, lint, build, test suites, and static UI audits form the definition of done before commit.
+                    Run type checks, linters, full builds, OpenAPI validation, and manual diff review before committing or opening a PR.
                   </div>
                 </div>
               </div>

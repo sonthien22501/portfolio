@@ -17,7 +17,7 @@ export default function AWDProjectCaseStudy() {
             <span>← Back to Portfolio</span>
           </Link>
           <span className="font-mono text-xs text-[var(--cobalt)] font-semibold hidden sm:inline">
-            PROJECT 4 // DECOUPLED FULL-STACK ARCHITECTURE
+            TEAM PROJECT // FULL-STACK ARCHITECTURE
           </span>
         </div>
 
