@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Code2, Monitor, Cpu, Sparkles, CheckCircle2, ShieldCheck, Layers, Play } from 'lucide-react';
+import { ArrowLeft, Code2, CheckCircle2, ShieldCheck } from 'lucide-react';
 
 export default function UsagiBuddyCaseStudy() {
   return (

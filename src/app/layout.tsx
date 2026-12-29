@@ -24,8 +24,15 @@ const firaCode = Fira_Code({
 });
 
 export const metadata: Metadata = {
-  title: "Son Thien Nguyen | Systems & Distributed Backend Engineer",
-  description: "Systems & Distributed Backend Engineer based in Germany. High-concurrency ticket booking, JabRef JDK 25 integration, and empirical SE program slicing.",
+  title: "Son Thien Nguyen | Java 21 Spring Boot, Go Microservices & Applied ML Engineer",
+  description:
+    "Java 21 Spring Boot, Go Microservices, Distributed Systems & Applied ML — Son Thien Nguyen (Hildesheim, Germany). 6 standout systems, merged JabRef PR #14963, and downloadable CV.",
+  openGraph: {
+    title: "Son Thien Nguyen | Java 21 Spring Boot, Go Microservices & Applied ML Engineer",
+    description:
+      "Java 21 Spring Boot, Go Microservices, Distributed Systems & Applied ML — Son Thien Nguyen (Hildesheim, Germany).",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

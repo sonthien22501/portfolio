@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Code2, Users, CheckCircle2, ShieldCheck, GitBranch } from 'lucide-react';
+import { ArrowLeft, Code2, Users } from 'lucide-react';
 
 export default function AWDProjectCaseStudy() {
   return (

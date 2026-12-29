@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, GitPullRequest, CheckCircle2, ShieldCheck, Code2 } from 'lucide-react';
+import { ArrowLeft, GitPullRequest, ShieldCheck } from 'lucide-react';
 
 export default function ResearcherCockpitCaseStudy() {
   return (
@@ -133,6 +133,7 @@ export default function ResearcherCockpitCaseStudy() {
             {/* Architecture Diagram */}
             <div className="border border-[var(--ink)] bg-white p-4 md:p-6 shadow-xs flex flex-col items-center justify-center overflow-x-auto">
               <div className="w-full max-w-2xl">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/researcher-cockpit-architecture.svg"
                   alt="Researcher Cockpit Architecture Diagram"
