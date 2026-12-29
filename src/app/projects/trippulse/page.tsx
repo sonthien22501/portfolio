@@ -233,7 +233,7 @@ export default function TripPulseCaseStudy() {
             </div>
 
             <p className="text-sm md:text-base text-[var(--ink-muted)] leading-relaxed max-w-prose text-pretty">
-              External mobility and context providers are treated as fallible dependencies. Circuit breakers isolate slow or failing upstreams and allow the gateway to return a degraded but truthful response with <code className="font-mono font-bold text-[var(--ink)] bg-white px-1.5 py-0.5 border border-[var(--rule-strong)]">status: PARTIAL</code> when one fan-out branch fails.
+              External mobility and context providers are treated as fallible dependencies. Circuit breakers isolate slow or failing upstreams and allow the gateway to return a degraded but truthful response with <strong className="font-mono font-semibold text-[var(--cobalt)]">status: PARTIAL</strong> when one fan-out branch fails.
             </p>
 
             <div className="p-4 bg-[var(--ink)] text-[var(--paper)] font-mono text-xs sm:text-sm overflow-x-auto border border-[var(--ink)]">

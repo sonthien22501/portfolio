@@ -267,7 +267,7 @@ const FEATURED_SYSTEMS: FeaturedSystem[] = [
     summary: (
       <>
         Built four Spring Boot 3.4 services running together in Docker Compose:{' '}
-        <code className="font-mono font-bold text-[var(--ink)] bg-[var(--paper)] px-1.5 py-0.5 border border-[var(--rule-strong)]">api-gateway</code>{' '}
+        <strong className="font-mono font-semibold text-[var(--cobalt)]">api-gateway</strong>{' '}
         fetches data in parallel from <strong className="text-[var(--ink)]">mobility-service</strong> (live European train &amp; Deutschland-Ticket routing via MOTIS with Caffeine caching),{' '}
         <strong className="text-[var(--ink)]">context-service</strong> (Open-Meteo weather, public holidays, and local landmarks), and{' '}
         <strong className="text-[var(--ink)]">itinerary-ai-service</strong> (PostgreSQL 16, Flyway migrations, and saved trip plans).
@@ -293,7 +293,7 @@ const FEATURED_SYSTEMS: FeaturedSystem[] = [
     summary: (
       <>
         Built <strong className="text-[var(--ink)]">6 Dockerized Go services</strong> behind an NGINX gateway with centralized{' '}
-        <code className="font-mono font-bold text-[var(--ink)] bg-[var(--paper)] px-1.5 py-0.5 border border-[var(--rule-strong)]">auth_request</code> JWT login checks: catalog, inventory (<code className="font-mono font-bold text-[var(--ink)] bg-[var(--paper)] px-1.5 py-0.5 border border-[var(--rule-strong)]">SELECT ... FOR UPDATE</code> row locks + Redis temporary seat holds), booking (automatic rollback if payment fails + PDF tax invoices), auth (prevents role escalation and cross-user booking access), and a RabbitMQ background worker with retry/dead-letter queues.
+        <strong className="font-mono font-semibold text-[var(--cobalt)]">auth_request</strong> JWT login checks: catalog, inventory (<strong className="font-mono font-semibold text-[var(--ink)]">SELECT ... FOR UPDATE</strong> row locks + Redis temporary seat holds), booking (automatic rollback if payment fails + PDF tax invoices), auth (prevents role escalation and cross-user booking access), and a RabbitMQ background worker with retry/dead-letter queues.
       </>
     ),
     proof: {
@@ -315,9 +315,7 @@ const FEATURED_SYSTEMS: FeaturedSystem[] = [
     kicker: 'MERGED OPEN SOURCE · JAVA JDK 25 · JABREF · BROWSER EXTENSION',
     summary: (
       <>
-        Contributed and merged upstream pull request{' '}
-        <code className="font-mono font-bold text-[var(--ink)] bg-[var(--paper)] px-1.5 py-0.5 border border-[var(--rule-strong)]">JabRef/jabref#14963 — feat: Add PDF Upload endpoint to EntryResource</code>{' '}
-        into the official JabRef Java desktop application, paired with a browser extension that pulls paper metadata and PDFs from IEEE Xplore, arXiv, and Google Scholar over a local REST API.
+        Contributed and merged upstream pull request <strong className="font-mono font-semibold text-emerald-700">JabRef/jabref#14963</strong> (<span className="font-mono text-[var(--ink)]">EntryResource</span> PDF upload endpoint) into the official JabRef Java desktop application, paired with a browser extension that pulls paper metadata and PDFs from IEEE Xplore, arXiv, and Google Scholar over a local REST API.
       </>
     ),
     proof: {
@@ -361,8 +359,7 @@ const FEATURED_SYSTEMS: FeaturedSystem[] = [
     kicker: 'ELECTRON 33 · TYPESCRIPT 5 · HTML5 CANVAS 2D · MACOS & WINDOWS',
     summary: (
       <>
-        Built and packaged a cross-platform desktop companion (<strong className="text-[var(--ink)]">v0.6.3</strong>) with smooth 60 FPS HTML5 Canvas animations and per-pixel transparent click-through via{' '}
-        <code className="font-mono font-bold text-[var(--ink)] bg-[var(--paper)] px-1.5 py-0.5 border border-[var(--rule-strong)]">setIgnoreMouseEvents(true, &#123; forward: true &#125;)</code>, so empty overlay space never blocks clicks in your browser or IDE. Keeps 4 windows (overlay, dashboard, sticky notes, tray menu) in sync with a recurring task parser in 8 languages.
+        Built and packaged a cross-platform desktop companion (<strong className="text-[var(--ink)]">v0.6.3</strong>) with smooth 60 FPS HTML5 Canvas animations and per-pixel transparent click-through (<strong className="font-mono font-semibold text-[var(--cobalt)]">setIgnoreMouseEvents</strong> forward mode), so empty overlay space never blocks clicks in your browser or IDE. Keeps 4 windows (overlay, dashboard, sticky notes, tray menu) in sync with a recurring task parser in 8 languages.
       </>
     ),
     proof: {
@@ -444,8 +441,8 @@ export default function Home() {
                   <MapPin size={13} className="text-[var(--cobalt)] shrink-0" />
                   <span>Hildesheim, Germany</span>
                 </div>
-                <div className="mt-3 pt-3 border-t border-[var(--rule)] font-mono text-xs font-bold text-emerald-700 leading-relaxed">
-                  AVAILABLE IMMEDIATELY · WORKING STUDENT (20H/WK) OR JUNIOR ENGINEER (DE / REMOTE)
+                <div className="font-sans text-xs text-[var(--cobalt)] font-semibold mt-1">
+                  Open to Germany-wide Relocation &amp; Remote
                 </div>
               </div>
 
@@ -496,18 +493,6 @@ export default function Home() {
 
             {/* CTAs and External Verification Links */}
             <div className="pt-6 space-y-2.5 font-sans">
-              <a
-                href="/Son_Thien_Nguyen_CV.pdf"
-                download
-                target="_blank"
-                rel="noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-2.5 px-3 bg-[var(--vermilion)] text-white hover:bg-[#b82e18] border border-[var(--rule-strong)] font-mono text-xs font-bold tracking-wider transition-colors whitespace-nowrap shrink-0"
-                title="Download CV (PDF)"
-              >
-                <Download size={15} className="shrink-0" />
-                <span>Download CV (PDF)</span>
-              </a>
-
               <div className="grid grid-cols-2 gap-2 text-sm font-semibold">
                 <a
                   href="https://github.com/sonthien22501"
@@ -532,11 +517,11 @@ export default function Home() {
 
               <a
                 href="mailto:thien.rodannguyen@gmail.com"
-                className="w-full flex items-center justify-center gap-2 py-2.5 px-3 border border-[var(--rule-strong)] bg-white hover:bg-[var(--paper)] hover:text-[var(--cobalt)] transition-colors text-xs sm:text-sm font-medium text-[var(--ink)]"
+                className="w-full flex items-center justify-center gap-1.5 py-2.5 px-2.5 border border-[var(--rule-strong)] bg-white hover:bg-[var(--paper)] hover:text-[var(--cobalt)] transition-colors text-xs font-medium text-[var(--ink)]"
                 title="Email Direct: thien.rodannguyen@gmail.com"
               >
-                <Mail size={14} className="shrink-0 text-[var(--cobalt)]" />
-                <span className="truncate">thien.rodannguyen@gmail.com ↗</span>
+                <Mail size={13} className="shrink-0 text-[var(--cobalt)]" />
+                <span>thien.rodannguyen@gmail.com</span>
               </a>
             </div>
           </aside>
@@ -550,9 +535,9 @@ export default function Home() {
                 <h1 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight text-[var(--ink)] leading-none">
                   SON THIEN NGUYEN
                 </h1>
-                <div className="flex items-start gap-2 font-mono text-xs sm:text-xs font-bold text-emerald-700 tracking-wide leading-relaxed max-w-xl">
-                  <span className="w-2 h-2 bg-emerald-600 inline-block mt-1 shrink-0" />
-                  <span>AVAILABLE IMMEDIATELY · WORKING STUDENT (20H/WK) OR JUNIOR ENGINEER (DE / REMOTE)</span>
+                <div className="flex items-start gap-2 font-mono text-xs font-bold text-emerald-700 tracking-wide leading-relaxed">
+                  <span className="w-2 h-2 bg-emerald-600 inline-block mt-1.5 shrink-0" />
+                  <span>WORKING STUDENT NOW (20H/WK) · FULL-TIME &amp; RELOCATION ANYWHERE IN GERMANY FROM MAR 2027 (REMOTE THESIS · GRAD. SEP 2027)</span>
                 </div>
               </div>
 
@@ -574,16 +559,10 @@ export default function Home() {
                     download
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1.5 bg-[var(--vermilion)] text-white hover:bg-[#b82e18] border border-[var(--rule-strong)] text-xs font-bold tracking-wider transition-colors"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3.5 py-2 bg-[var(--vermilion)] text-white hover:bg-[#b82e18] border border-[var(--ink)] text-xs font-bold tracking-wider transition-colors"
                   >
                     <Download size={14} className="shrink-0" />
                     <span>Download CV (PDF)</span>
-                  </a>
-                  <a
-                    href="mailto:thien.rodannguyen@gmail.com"
-                    className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1.5 bg-white text-[var(--ink)] hover:text-[var(--cobalt)] border border-[var(--rule-strong)] text-xs font-semibold transition-colors"
-                  >
-                    <span>thien.rodannguyen@gmail.com ↗</span>
                   </a>
                 </div>
               </div>
@@ -1085,7 +1064,7 @@ export default function Home() {
                     IT Consultant (Training) — Spring Boot, Kafka, K8s
                   </div>
                   <div className="text-xs text-[var(--ink-muted)] mt-0.5">
-                    Dec 2024 – Jan 2025 · Hanoi, Vietnam
+                    Dec 2024 – Jan 2025 · Ho Chi Minh City, Vietnam
                   </div>
                 </div>
               </div>
@@ -1115,7 +1094,7 @@ export default function Home() {
                     University of Hildesheim, Germany
                   </div>
                   <div className="text-xs text-slate-300 mt-0.5">
-                    66 / 120 ECTS · Expected 2027 · B.Sc. AUT (GPA 3.57)
+                    66 / 120 ECTS · Grad. Sep 2027 · Relocation Ready Mar 2027
                   </div>
                 </div>
               </div>
@@ -1241,7 +1220,7 @@ export default function Home() {
                   <tr className="border-b border-[var(--ink)] flex flex-col md:table-row">
                     <td className="p-5 md:p-6 md:w-1/4 bg-[var(--paper-elevated)] border-b md:border-b-0 md:border-r border-[var(--ink)] align-top font-sans">
                       <div className="font-display font-bold text-base text-[var(--cobalt)]">NETCOMPANY</div>
-                      <div className="text-xs text-[var(--ink-muted)] mt-1">Hanoi, Vietnam</div>
+                      <div className="text-xs text-[var(--ink-muted)] mt-1">Ho Chi Minh City, Vietnam</div>
                       <div className="text-xs font-semibold text-[var(--ink)] mt-2">Dec 2024 – Jan 2025</div>
                       <div className="text-xs text-[var(--vermilion)] font-mono font-bold mt-1">IT CONSULTANT (TRAINING)</div>
                     </td>
@@ -1366,7 +1345,7 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="border-2 border-[var(--ink)] bg-[var(--paper-elevated)] p-6 flex flex-col justify-between gap-4">
                 <div>
-                  <div className="font-mono text-xs font-bold text-emerald-700">M.SC. · 66 / 120 ECTS · EXPECTED 2027</div>
+                  <div className="font-mono text-xs font-bold text-emerald-700">M.SC. · 66 / 120 ECTS · EXPECTED SEP 2027</div>
                   <h3 className="font-display font-bold text-xl text-[var(--ink)] mt-1">
                     M.Sc. in Software Engineering
                   </h3>
@@ -1374,7 +1353,7 @@ export default function Home() {
                     University of Hildesheim · Lower Saxony, Germany
                   </div>
                   <div className="text-sm text-[var(--ink-muted)] mt-2 leading-relaxed">
-                    Key grades: 1.7 Processes &amp; Management, 2.0 Advanced Web Development, 2.3 Software Architectures &amp; Requirements Engineering. Spoken languages: English (C1), Vietnamese (Native), German (A1.2 completed; actively learning toward B1).
+                    Key grades: 1.7 Processes &amp; Management, 2.0 Advanced Web Development, 2.3 Software Architectures &amp; Requirements Engineering. Coursework finishing early 2027 — <strong className="text-[var(--ink)]">available to relocate anywhere in Germany from March 2027</strong> while completing Master&apos;s Thesis remotely. Spoken languages: English (C1), Vietnamese (Native), German (A1.2 completed; actively learning toward B1).
                   </div>
                 </div>
               </div>

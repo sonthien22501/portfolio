@@ -129,7 +129,7 @@ export default function TicketBookingCaseStudy() {
               In high-traffic ticketing scenarios such as stadium concerts or flash sales, hundreds or thousands of simultaneous HTTP requests target the exact same high-demand seat within milliseconds. Without strict concurrency controls at the storage engine level, standard database transactions experience race conditions: multiple requests read the seat as available before any one commits, causing catastrophic overselling and inconsistent inventory records.
             </p>
             <p className="text-sm md:text-base text-[var(--ink-muted)] leading-relaxed max-w-prose text-pretty">
-              The v2 architecture upgrades the system to six containerized Go services with strict database-per-service PostgreSQL schema isolation, Redis 7 TTL hold leases, a compensating Saga orchestrator, RabbitMQ dead-letter fault isolation, centralized NGINX <code className="font-mono font-bold text-[var(--ink)] bg-white px-1.5 py-0.5 border border-[var(--rule-strong)]">auth_request</code> JWT verification, and an OpenAPI 3.0.3 CI contract gate.
+              The v2 architecture upgrades the system to six containerized Go services with strict database-per-service PostgreSQL schema isolation, Redis 7 TTL hold leases, a compensating Saga orchestrator, RabbitMQ dead-letter fault isolation, centralized NGINX <strong className="font-mono font-semibold text-[var(--cobalt)]">auth_request</strong> JWT verification, and an OpenAPI 3.0.3 CI contract gate.
             </p>
           </section>
 
@@ -291,7 +291,7 @@ COMMIT;`}
             </div>
 
             <p className="text-sm md:text-base text-[var(--ink-muted)] leading-relaxed max-w-prose text-pretty">
-              If a downstream Saga step fails, booking-service emits compensating actions to release the seat and clear the Redis lease. Notifications are decoupled through RabbitMQ with Dead-Letter Exchanges, and PostgreSQL 16 keeps five isolated schemas — <code className="font-mono font-bold text-[var(--ink)] bg-white px-1.5 py-0.5 border border-[var(--rule-strong)]">auth</code>, <code className="font-mono font-bold text-[var(--ink)] bg-white px-1.5 py-0.5 border border-[var(--rule-strong)]">catalog</code>, <code className="font-mono font-bold text-[var(--ink)] bg-white px-1.5 py-0.5 border border-[var(--rule-strong)]">inventory</code>, <code className="font-mono font-bold text-[var(--ink)] bg-white px-1.5 py-0.5 border border-[var(--rule-strong)]">booking</code>, and <code className="font-mono font-bold text-[var(--ink)] bg-white px-1.5 py-0.5 border border-[var(--rule-strong)]">notification</code> — so ownership boundaries are enforced at the database level.
+              If a downstream Saga step fails, booking-service emits compensating actions to release the seat and clear the Redis lease. Notifications are decoupled through RabbitMQ with Dead-Letter Exchanges, and PostgreSQL 16 keeps five isolated schemas — <strong className="font-mono font-semibold text-[var(--ink)]">auth</strong>, <strong className="font-mono font-semibold text-[var(--ink)]">catalog</strong>, <strong className="font-mono font-semibold text-[var(--ink)]">inventory</strong>, <strong className="font-mono font-semibold text-[var(--ink)]">booking</strong>, and <strong className="font-mono font-semibold text-[var(--ink)]">notification</strong> — so ownership boundaries are enforced at the database level.
             </p>
 
             {/* Cross-Hatch Contention Proof Banner */}

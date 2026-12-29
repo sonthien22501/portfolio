@@ -40,8 +40,8 @@ A **Backend & Distributed Systems Engineer** who combines enterprise-grade backe
 
 ## Brand Commitments
 
-- **Identity:** Son Thien Nguyen — Backend & Distributed Systems Engineer, M.Sc. Software Engineering at University of Hildesheim (Expected 2027).
-- **Availability:** Available Immediately · Working Student (20h/wk) or Junior Engineer (DE / Remote).
+- **Identity:** Son Thien Nguyen — Backend & Distributed Systems Engineer, M.Sc. Software Engineering at University of Hildesheim (Expected Sep 2027; relocation-ready anywhere in Germany from Mar 2027 during remote Master's Thesis).
+- **Availability:** Available Immediately · Working Student (20h/wk), and Full-Time / Relocation Anywhere in Germany from March 2027.
 - **Links & Contact:**
   - GitHub: `https://github.com/sonthien22501`
   - LinkedIn: `https://www.linkedin.com/in/sonthien225/`
@@ -51,7 +51,7 @@ A **Backend & Distributed Systems Engineer** who combines enterprise-grade backe
 ## Evidence on Hand
 
 - **Industry Experience:**
-  - **IT Consultant @ Netcompany (Vietnam)** (Dec 2024 – Jan 2025): Enterprise solutions with Java Spring Boot, Kafka event-driven messaging, Liquibase schema migrations, Docker, and Kubernetes.
+  - **IT Consultant @ Netcompany (Ho Chi Minh City, Vietnam)** (Dec 2024 – Jan 2025): Enterprise solutions with Java Spring Boot, Kafka event-driven messaging, Liquibase schema migrations, Docker, and Kubernetes.
   - **Software Developer Intern @ TMA Solutions (Vietnam)** (Oct 2023 – Jan 2024): Scalable CRUD and custom RESTful APIs with Java Spring Boot and PHP in an Agile Scrum team.
 - **5 Featured Engineering Systems:**
   - **TripPulse — EU Multimodal Mobility Platform:** 4 Spring Boot 3.4 services (`api-gateway` BFF fan-out, `mobility-service` MOTIS/Transitous GTFS & D-Ticket + Caffeine, `context-service` Open-Meteo + Nager.Date + Wikipedia/Overpass POIs, `itinerary-ai-service` PostgreSQL 16 + Flyway + grounded Spot Story), `status: PARTIAL` circuit-breaker degradation, `{ code, message, correlationId }` error envelope, 34 Maven/Vitest/OpenAPI test & spec files and 31 Vitest tests. GitHub: `https://github.com/sonthien22501/Mashup-Project`.
